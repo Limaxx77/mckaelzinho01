@@ -636,21 +636,84 @@
     }
     .shot figcaption b { color: var(--green); font-weight: 400; }
 
-    /* ═════════ AGENDA ═════════ */
-    .agenda-list { display: flex; flex-direction: column; gap: 16px; max-width: 900px; margin: 0 auto; }
-    .event {
-      display: grid; grid-template-columns: 130px 1fr auto; align-items: center; gap: 26px;
-      padding: 22px 28px;
+    /* ═════════ LANÇAMENTOS 2026 ═════════ */
+    .releases { background: radial-gradient(ellipse at 50% 0%, rgba(0,255,106,.08), transparent 60%); }
+    .tracklist { max-width: 980px; margin: 0 auto; counter-reset: tr; }
+    .tr {
+      position: relative; display: grid; grid-template-columns: 56px 110px 1fr auto auto; align-items: center; gap: 24px;
+      padding: 16px 22px; border-radius: 20px; border: 1px solid transparent;
+      overflow: hidden; isolation: isolate;
+      transition: opacity .8s, border-color .3s, transform .5s cubic-bezier(.2,.8,.2,1);
     }
-    .event .date { font-family: "Bebas Neue"; font-size: 1.9rem; line-height: 1; color: var(--green); letter-spacing: 1px; }
-    .event .date small { display: block; font-family: "Poppins"; font-size: .7rem; color: var(--muted); letter-spacing: 2px; margin-top: 4px; }
-    .event h4 { margin-bottom: 2px; }
-    .event .go {
-      width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
-      border: 1px solid rgba(0,255,106,.3); color: var(--green); transition: background .3s, color .3s, transform .4s;
+    .tr + .tr { margin-top: 10px; }
+    .tr::before {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(90deg, rgba(0,255,106,.16), rgba(0,255,106,.02));
+      transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.7,0,.2,1);
     }
-    .event:hover .go { background: var(--green); color: #000; transform: rotate(-45deg); }
-    .event.open { border-style: dashed; border-color: rgba(0,255,106,.35); }
+    .tr::after { content: ''; position: absolute; left: 22px; right: 22px; bottom: 0; height: 1px; background: var(--line); }
+    .tr:hover { border-color: rgba(0,255,106,.35); transform: translateX(8px); }
+    .tr:hover::before { transform: scaleX(1); }
+    .tr .n { font-family: "Bebas Neue"; font-size: 2.6rem; color: transparent; -webkit-text-stroke: 1px rgba(0,255,106,.6); line-height: 1; transition: color .3s; }
+    .tr:hover .n { color: var(--green); }
+    .tr .art { position: relative; width: 110px; height: 110px; }
+    .tr .art img {
+      position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.5);
+      transition: border-radius .6s, transform .6s cubic-bezier(.2,.8,.2,1);
+    }
+    /* capa vira disco girando */
+    .tr:hover .art img { border-radius: 50%; animation: spin 2.2s linear infinite; }
+    .tr .art::after {
+      content: ''; position: absolute; z-index: 2; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px;
+      border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 3px rgba(255,255,255,.15);
+      transform: scale(0); transition: transform .4s .2s cubic-bezier(.2,1.6,.4,1);
+    }
+    .tr:hover .art::after { transform: scale(1); }
+    .tr .ttl { font-family: "Bebas Neue"; font-size: clamp(1.7rem, 3.6vw, 2.6rem); letter-spacing: 1px; line-height: 1; }
+    .tr .sub { color: var(--muted); font-size: .85rem; margin-top: 6px; display: flex; gap: 10px; align-items: center; }
+    .tr .sub b { background: var(--gold); color: #000; font-size: .66rem; font-weight: 800; padding: 2px 7px; border-radius: 5px; letter-spacing: 1px; }
+    .tr .yr { font-family: "Bebas Neue"; font-size: 1.8rem; color: var(--muted); letter-spacing: 1px; }
+    .tr .go {
+      width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+      border: 1px solid rgba(0,255,106,.3); color: var(--green); font-size: 1.1rem;
+      transition: background .3s, color .3s, transform .4s;
+    }
+    .tr:hover .go { background: var(--green); color: #000; transform: rotate(-45deg); }
+    .js .tr.reveal { transform: translateX(-60px); }
+    .js .tr.reveal.show { transform: none; }
+    .js .tr.reveal.show:hover { transform: translateX(8px); }
+
+    /* ═════════ AGENDA 2027 ═════════ */
+    .agenda-head { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 40px; flex-wrap: wrap; }
+    .open-badge {
+      display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px;
+      background: rgba(0,255,106,.1); border: 1px solid rgba(0,255,106,.35); color: var(--green);
+      font-weight: 700; font-size: .85rem; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .open-badge i { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(0,255,106,.7); animation: liveG 1.4s infinite; }
+    @keyframes liveG { 70% { box-shadow: 0 0 0 10px rgba(0,255,106,0); } 100% { box-shadow: 0 0 0 0 rgba(0,255,106,0); } }
+    .months { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    .month {
+      position: relative; padding: 20px 16px 18px; text-align: center; border-radius: 18px;
+      border: 1px dashed rgba(0,255,106,.3); background: rgba(0,255,106,.03);
+      overflow: hidden; isolation: isolate;
+      transition: opacity .6s, border-color .3s, transform .4s cubic-bezier(.2,1.6,.4,1), box-shadow .3s;
+    }
+    .month::before {
+      content: ''; position: absolute; inset: 0; z-index: -1; background: var(--green);
+      clip-path: circle(0% at 50% 100%); transition: clip-path .5s cubic-bezier(.7,0,.2,1);
+    }
+    .month:hover { transform: translateY(-6px); border-style: solid; border-color: var(--green); box-shadow: 0 15px 40px rgba(0,255,106,.25); }
+    .js .month.reveal.show:hover { transform: translateY(-6px); }
+    .month:hover::before { clip-path: circle(150% at 50% 100%); }
+    .month .m { font-family: "Bebas Neue"; font-size: 2rem; letter-spacing: 1px; line-height: 1; transition: color .3s; }
+    .month .y { font-size: .7rem; color: var(--muted); letter-spacing: 2px; margin-top: 2px; transition: color .3s; }
+    .month .st { display: inline-block; margin-top: 12px; font-size: .68rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--green); transition: color .3s; }
+    .month .st::before { content: '● '; }
+    .month:hover .m, .month:hover .y, .month:hover .st { color: #000; }
+    .month:hover .st::before { content: '→ '; }
+    .agenda-cta { text-align: center; margin-top: 36px; }
 
     /* ═════════ SPOTIFY ═════════ */
     .spotify-box {
@@ -724,6 +787,7 @@
       .music-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 980px) {
+      .months { grid-template-columns: repeat(4, 1fr); }
       .hero-grid, .ritmo-grid, .wrapped-grid, .feature-grid, .info-grid, .contact-grid { grid-template-columns: 1fr; }
       .wrapped-grid, .feature-grid { gap: 60px; }
       .poster img { height: 460px; }
@@ -756,8 +820,13 @@
       .track p { font-size: .8rem; }
       .poster img { height: 400px; }
       .stack { height: 420px; }
-      .event { grid-template-columns: 1fr auto; gap: 10px 16px; padding: 18px; }
-      .event .date { grid-column: 1 / -1; }
+      .tr { grid-template-columns: 72px 1fr auto; gap: 14px; padding: 12px; }
+      .tr .n, .tr .yr { display: none; }
+      .tr .art { width: 72px; height: 72px; }
+      .tr .go { width: 40px; height: 40px; }
+      .months { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .month { padding: 16px 8px 14px; }
+      .month .m { font-size: 1.6rem; }
       .tapes { height: 140px; }
       .wrapped-year { font-size: 3rem; right: 0; }
       .gallery__track { gap: 16px; padding-right: 16px; }
@@ -804,7 +873,7 @@
       <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
       <nav class="menu" id="menu">
         <a href="#retrospectiva">2026</a>
-        <a href="#destaque">Lançamento</a>
+        <a href="#lancamentos">Lançamentos</a>
         <a href="#ritmo">Ritmo De Cuiabá</a>
         <a href="#musicas">Músicas</a>
         <a href="#galeria">Fotos</a>
@@ -996,12 +1065,53 @@
       </div>
     </section>
 
+    <!-- LANÇAMENTOS 2026 -->
+    <section class="section releases" id="lancamentos">
+      <div class="container">
+        <div class="section-title">
+          <span class="tag reveal">Saiu agora</span>
+          <h3 class="split">Lançamentos <span class="hl">2026</span></h3>
+          <p class="reveal">Os singles mais novos do Kaelzinho. Dá o play e aumenta o som. 🔊</p>
+        </div>
+        <div class="tracklist">
+          <a class="tr reveal" style="--d:0.0s" href="https://open.spotify.com/artist/4MEVe114KYMYa5SiMjOcB1" target="_blank" rel="noopener">
+            <span class="n">01</span>
+            <span class="art"><img src="img/web/revoada-em-mutum.jpg" alt="Capa Revoada em Mutum" loading="lazy"></span>
+            <span><span class="ttl">Revoada em Mutum</span><span class="sub"><b>NOVO</b> Single</span></span>
+            <span class="yr">2026</span>
+            <span class="go">→</span>
+          </a>
+          <a class="tr reveal" style="--d:0.1s" href="https://open.spotify.com/artist/4MEVe114KYMYa5SiMjOcB1" target="_blank" rel="noopener">
+            <span class="n">02</span>
+            <span class="art"><img src="img/web/malandro-e-otario.jpg" alt="Capa Malandro e Otário" loading="lazy"></span>
+            <span><span class="ttl">Malandro e Otário</span><span class="sub"><b>NOVO</b> Single</span></span>
+            <span class="yr">2026</span>
+            <span class="go">→</span>
+          </a>
+          <a class="tr reveal" style="--d:0.2s" href="https://open.spotify.com/artist/4MEVe114KYMYa5SiMjOcB1" target="_blank" rel="noopener">
+            <span class="n">03</span>
+            <span class="art"><img src="img/web/ela-nao-queria-amor.jpg" alt="Capa Ela Não Queria Amor" loading="lazy"></span>
+            <span><span class="ttl">Ela Não Queria Amor</span><span class="sub"><b>NOVO</b> Single</span></span>
+            <span class="yr">2026</span>
+            <span class="go">→</span>
+          </a>
+          <a class="tr reveal" style="--d:0.3s" href="https://open.spotify.com/artist/4MEVe114KYMYa5SiMjOcB1" target="_blank" rel="noopener">
+            <span class="n">04</span>
+            <span class="art"><img src="img/web/eai-bb-tem-jeito.jpg" alt="Capa Eai BB Tem Jeito" loading="lazy"></span>
+            <span><span class="ttl">Eai BB Tem Jeito</span><span class="sub"><b>NOVO</b> Single</span></span>
+            <span class="yr">2026</span>
+            <span class="go">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- MÚSICAS -->
     <section class="section" id="musicas">
       <div class="container">
         <div class="section-title">
-          <span class="tag reveal">Lançamentos</span>
-          <h3 class="split">Músicas</h3>
+          <span class="tag reveal">Sucessos</span>
+          <h3 class="split">Mais músicas</h3>
           <p class="reveal">Faixas com a identidade e o peso do funk de Cuiabá 💿</p>
         </div>
 
@@ -1060,24 +1170,50 @@
       <div class="container">
         <div class="section-title">
           <span class="tag reveal">Agenda</span>
-          <h3 class="split">Próximos <span class="hl">eventos</span></h3>
+          <h3 class="split">Shows <span class="hl">2027</span></h3>
+          <p class="reveal">Escolhe o mês e garante o Kaelzinho no seu evento.</p>
         </div>
-        <div class="agenda-list">
-          <a class="card event reveal from-left" style="--d:0s" href="https://wa.me/556692656129" target="_blank" rel="noopener">
-            <div class="date">16/05<small>2025</small></div>
-            <div><h4>Nova Olímpia — MT</h4><p>Show</p></div>
-            <span class="go">→</span>
+        <div class="agenda-head reveal"><span class="open-badge"><i></i> Agenda 2027 aberta</span></div>
+        <div class="months">
+          <a class="month reveal zoom" style="--d:0.00s" href="https://wa.me/556692656129?text=Ol%C3%A1%21%20Quero%20contratar%20o%20MC%20Kaelzinho%20para%20um%20evento%20em%20janeiro%20de%202027." target="_blank" rel="noopener">
+            <div class="m">Jan</div><div class="y">2027</div><span class="st">Disponível</span>
           </a>
-          <a class="card event reveal from-left" style="--d:.1s" href="https://wa.me/556692656129" target="_blank" rel="noopener">
-            <div class="date">Julho<small>A CONFIRMAR</small></div>
-            <div><h4>Aniversário / Festa privada</h4><p>Evento fechado</p></div>
-            <span class="go">→</span>
+          <a class="month reveal zoom" style="--d:0.04s" href="https://wa.me/556692656129?text=Ol%C3%A1%21%20Quero%20contratar%20o%20MC%20Kaelzinho%20para%20um%20evento%20em%20fevereiro%20de%202027." target="_blank" rel="noopener">
+            <div class="m">Fev</div><div class="y">2027</div><span class="st">Disponível</span>
           </a>
-          <a class="card event open reveal from-left" style="--d:.2s" href="https://wa.me/556692656129" target="_blank" rel="noopener">
-            <div class="date">Sua data<small>DISPONÍVEL</small></div>
-            <div><h4>Leve o Kaelzinho pro seu evento</h4><p>Shows e apresentações em todo o Brasil.</p></div>
-            <span class="go">→</span>
+          <a class="month reveal zoom" style="--d:0.08s" href="https://wa.me/556692656129?text=Ol%C3%A1%21%20Quero%20contratar%20o%20MC%20Kaelzinho%20para%20um%20evento%20em%20mar%C3%A7o%20de%202027." target="_blank" rel="noopener">
+            <div class="m">Mar</div><div class="y">2027</div><span class="st">Disponível</span>
           </a>
+          <a class="month reveal zoom" style="--d:0.12s" href="https://wa.me/556692656129?text=Ol%C3%A1%21%20Quero%20contratar%20o%20MC%20Kaelzinho%20para%20um%20evento%20em%20abril%20de%202027." target="_blank" rel="noopener">
+            <div class="m">Abr</div><div class="y">2027</div><span class="st">Disponível</span>
+          </a>
+          <a class="month reveal zoom" style="--d:0.16s" href="https://wa.me/556692656129?text=Ol%C3%A1%21%20Quero%20contratar%20o%20MC%20Kaelzinho%20para%20um%20evento%20em%20maio%20de%202027." target="_blank" rel="noopener">
+            <div class="m">Mai</div><div class="y">2027</div><span class="st">Disponível</span>
+          </a>
+          <a class="month reveal zoom" style="--d:0.20s" href="https://wa.me/556692656129?text=Ol%C3%A1%21%20Quero%20contratar%20o%20MC%20Kaelzinho%20para%20um%20evento%20em%20junho%20de%202027." target="_blank" rel="noopener">
+            <div class="m">Jun</div><div class="y">2027</div><span class="st">Disponível</span>
+          </a>
+          <a class="month reveal zoom" style="--d:0.24s" href="https://wa.me/556692656129?text=Ol%C3%A1%21%20Quero%20contratar%20o%20MC%20Kaelzinho%20para%20um%20evento%20em%20julho%20de%202027." target="_blank" rel="noopener">
+            <div class="m">Jul</div><div class="y">2027</div><span class="st">Disponível</span>
+          </a>
+          <a class="month reveal zoom" style="--d:0.28s" href="https://wa.me/556692656129?text=Ol%C3%A1%21%20Quero%20contratar%20o%20MC%20Kaelzinho%20para%20um%20evento%20em%20agosto%20de%202027." target="_blank" rel="noopener">
+            <div class="m">Ago</div><div class="y">2027</div><span class="st">Disponível</span>
+          </a>
+          <a class="month reveal zoom" style="--d:0.32s" href="https://wa.me/556692656129?text=Ol%C3%A1%21%20Quero%20contratar%20o%20MC%20Kaelzinho%20para%20um%20evento%20em%20setembro%20de%202027." target="_blank" rel="noopener">
+            <div class="m">Set</div><div class="y">2027</div><span class="st">Disponível</span>
+          </a>
+          <a class="month reveal zoom" style="--d:0.36s" href="https://wa.me/556692656129?text=Ol%C3%A1%21%20Quero%20contratar%20o%20MC%20Kaelzinho%20para%20um%20evento%20em%20outubro%20de%202027." target="_blank" rel="noopener">
+            <div class="m">Out</div><div class="y">2027</div><span class="st">Disponível</span>
+          </a>
+          <a class="month reveal zoom" style="--d:0.40s" href="https://wa.me/556692656129?text=Ol%C3%A1%21%20Quero%20contratar%20o%20MC%20Kaelzinho%20para%20um%20evento%20em%20novembro%20de%202027." target="_blank" rel="noopener">
+            <div class="m">Nov</div><div class="y">2027</div><span class="st">Disponível</span>
+          </a>
+          <a class="month reveal zoom" style="--d:0.44s" href="https://wa.me/556692656129?text=Ol%C3%A1%21%20Quero%20contratar%20o%20MC%20Kaelzinho%20para%20um%20evento%20em%20dezembro%20de%202027." target="_blank" rel="noopener">
+            <div class="m">Dez</div><div class="y">2027</div><span class="st">Disponível</span>
+          </a>
+        </div>
+        <div class="agenda-cta reveal">
+          <a href="https://wa.me/556692656129?text=Ol%C3%A1%21%20Quero%20reservar%20uma%20data%20com%20o%20MC%20Kaelzinho%20em%202027." target="_blank" rel="noopener" class="btn btn-primary magnetic">📅 Reservar data em 2027</a>
         </div>
       </div>
     </section>

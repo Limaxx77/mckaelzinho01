@@ -4,9 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MC Kaelzinho | 01 de Cuiabá</title>
+  <meta name="description" content="MC Kaelzinho 01 — funk direto de Cuiabá. Artista oficial Ritmo De Cuiabá. 22,9 mil ouvintes e 58,9 mil streams em 2026.">
+  <meta name="theme-color" content="#04080a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #04080a;
@@ -17,1165 +19,1408 @@
       --green-dark: #00c44e;
       --green-glow: rgba(0, 255, 106, 0.35);
       --gold: #f5c842;
+      --lilac: #b9b4ff;
+      --coral: #ff8f7a;
       --line: rgba(0, 255, 106, 0.15);
-      --card: rgba(0, 255, 106, 0.05);
-      --shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
       --max: 1180px;
-      --radius: 24px;
+      --beat: .46s;
     }
- 
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
- 
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
     body {
       font-family: "Poppins", sans-serif;
       color: var(--text);
       background: var(--bg);
       overflow-x: hidden;
     }
- 
+    body.loading { overflow: hidden; }
     body::before {
       content: '';
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background:
-        radial-gradient(ellipse at 10% 0%, rgba(0, 255, 106, 0.12) 0%, transparent 40%),
-        radial-gradient(ellipse at 90% 50%, rgba(0, 196, 78, 0.07) 0%, transparent 40%),
-        radial-gradient(ellipse at 50% 100%, rgba(0, 255, 106, 0.05) 0%, transparent 40%);
-      pointer-events: none;
-      z-index: 0;
+        radial-gradient(ellipse at 10% 0%, rgba(0,255,106,.12) 0%, transparent 40%),
+        radial-gradient(ellipse at 90% 50%, rgba(0,196,78,.07) 0%, transparent 40%),
+        radial-gradient(ellipse at 50% 100%, rgba(0,255,106,.05) 0%, transparent 40%);
+      pointer-events: none; z-index: 0;
     }
- 
+    /* grão de filme */
+    body::after {
+      content: '';
+      position: fixed; inset: -50%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+      opacity: .05; pointer-events: none; z-index: 9990;
+      animation: grain 1s steps(4) infinite;
+    }
+    @keyframes grain {
+      0% { transform: translate(0,0); } 25% { transform: translate(-3%,2%); }
+      50% { transform: translate(2%,-3%); } 75% { transform: translate(-2%,-1%); }
+      100% { transform: translate(0,0); }
+    }
+
     a { text-decoration: none; color: inherit; }
     img { max-width: 100%; display: block; }
- 
-    .container {
-      width: min(var(--max), calc(100% - 32px));
-      margin: 0 auto;
-    }
- 
-    /* ── HEADER ── */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(4, 8, 10, 0.92);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--line);
-    }
- 
-    .nav {
-      min-height: 88px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
- 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
- 
-    .brand-logo {
-      width: 54px;
-      height: 54px;
-      object-fit: cover;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-    }
- 
-    .brand-text h1 {
-      font-family: "Bebas Neue", sans-serif;
-      font-size: 2rem;
-      line-height: 1;
-      letter-spacing: 1px;
-    }
- 
-    .brand-text span {
-      color: var(--green);
-      font-size: 0.78rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
- 
-    .menu {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
- 
-    .menu a {
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.9rem;
-      letter-spacing: 0.5px;
-      transition: color 0.2s;
-    }
- 
-    .menu a:hover { color: var(--green); }
- 
-    .menu-btn {
-      display: none;
-      width: 46px;
-      height: 46px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: rgba(0,255,106,0.05);
-      color: var(--text);
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
+    .container { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+    ::selection { background: var(--green); color: #000; }
 
-    /* ── RITMO CUIABÁ BADGE BANNER ── */
-    .ritmo-banner {
-      background: linear-gradient(90deg, #000 0%, #071510 30%, #0a2016 50%, #071510 70%, #000 100%);
-      border-bottom: 1px solid var(--line);
-      overflow: hidden;
-      position: relative;
-      z-index: 1;
-    }
- 
-    .ritmo-banner::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(0,255,106,0.06), transparent);
-      animation: shimmer 3s ease-in-out infinite;
-    }
- 
-    @keyframes shimmer {
-      0%, 100% { opacity: 0; }
-      50% { opacity: 1; }
-    }
- 
-    .ritmo-banner-inner {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding: 10px 0;
-    }
- 
-    .ritmo-banner-logo {
-      width: 64px;
-      height: auto;
-      filter: drop-shadow(0 0 8px var(--green-glow));
-    }
- 
-    .ritmo-banner-text {
-      font-size: 0.82rem;
-      color: var(--muted);
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
- 
-    .ritmo-banner-text strong {
-      color: var(--green);
-    }
-
-    /* ══════════════════════════════════════════
-       VIDEO HERO SECTION
-    ══════════════════════════════════════════ */
-    .video-hero {
-      position: relative;
-      width: 100%;
-      height: 100vh;
-      min-height: 600px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 1;
-    }
-
-    .video-hero__bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-    }
-
-    .video-hero__bg video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-
-    /* múltiplas camadas de overlay para efeito dramático */
-    .video-hero__overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background:
-        linear-gradient(to bottom,
-          rgba(4,8,10,0.55) 0%,
-          rgba(4,8,10,0.25) 30%,
-          rgba(4,8,10,0.25) 60%,
-          rgba(4,8,10,0.85) 100%
-        ),
-        linear-gradient(to right,
-          rgba(4,8,10,0.6) 0%,
-          transparent 50%,
-          rgba(4,8,10,0.3) 100%
-        );
-    }
-
-    /* scanlines sutil */
-    .video-hero__overlay::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(0,0,0,0.08) 2px,
-        rgba(0,0,0,0.08) 4px
-      );
+    /* ═════════ PRELOADER ═════════ */
+    .loader {
+      position: fixed; inset: 0; z-index: 10000;
+      display: grid; place-items: center;
       pointer-events: none;
     }
+    .loader__half {
+      position: absolute; left: 0; right: 0; height: 50.5%;
+      background: #020504;
+      transition: transform 1s cubic-bezier(.77,0,.18,1);
+    }
+    .loader__half--top { top: 0; }
+    .loader__half--bottom { bottom: 0; }
+    .loader__inner {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; align-items: center; gap: 22px;
+      transition: opacity .4s, transform .6s;
+    }
+    .loader__logo { width: min(300px, 70vw); filter: drop-shadow(0 0 20px var(--green-glow)); animation: thump var(--beat) ease-out infinite alternate; }
+    .loader__eq { display: flex; gap: 5px; height: 46px; align-items: flex-end; }
+    .loader__eq i {
+      width: 6px; border-radius: 3px; background: var(--green);
+      box-shadow: 0 0 10px var(--green-glow);
+      animation: eq .5s ease-in-out infinite alternate;
+    }
+    .loader__txt { font-family: "Bebas Neue"; font-size: 1.2rem; letter-spacing: 6px; color: var(--muted); }
+    .loader__txt b { color: var(--green); font-weight: 400; }
+    .loaded .loader__half--top { transform: translateY(-101%); }
+    .loaded .loader__half--bottom { transform: translateY(101%); }
+    .loaded .loader__inner { opacity: 0; transform: scale(1.3); }
+    .loaded .loader { visibility: hidden; transition: visibility 0s 1.1s; }
 
-    /* borda neon verde na base */
-    .video-hero__glow-bottom {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, var(--green), var(--green-dark), var(--green), transparent);
-      z-index: 3;
-      box-shadow: 0 0 30px var(--green-glow), 0 0 60px rgba(0,255,106,0.2);
-      animation: greenPulse 2.5s ease-in-out infinite;
+    @keyframes eq { from { height: 12%; } to { height: 100%; } }
+    @keyframes thump { from { transform: scale(1); } to { transform: scale(1.04); } }
+
+    /* ═════════ PROGRESS ═════════ */
+    .progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 100%;
+      transform-origin: 0 50%; transform: scaleX(0);
+      background: linear-gradient(90deg, var(--green-dark), var(--green), var(--gold));
+      box-shadow: 0 0 12px var(--green-glow);
+      z-index: 1001;
     }
 
-    @keyframes greenPulse {
-      0%, 100% { opacity: 0.7; box-shadow: 0 0 20px var(--green-glow); }
-      50% { opacity: 1; box-shadow: 0 0 50px var(--green-glow), 0 0 100px rgba(0,255,106,0.15); }
+    /* ═════════ HEADER ═════════ */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      transition: background .4s, border-color .4s, transform .4s;
+      border-bottom: 1px solid transparent;
     }
-
-    .video-hero__content {
+    .header.scrolled {
+      background: rgba(4,8,10,.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-color: var(--line);
+    }
+    .header.hide { transform: translateY(-100%); }
+    .nav { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand img { height: 44px; width: auto; filter: drop-shadow(0 0 10px rgba(0,255,106,.25)); transition: transform .3s; }
+    .brand:hover img { transform: rotate(-4deg) scale(1.05); }
+    .menu { display: flex; align-items: center; gap: 26px; }
+    .menu a {
+      color: var(--muted); font-weight: 600; font-size: .86rem; letter-spacing: .5px;
+      position: relative; transition: color .2s;
+    }
+    .menu a::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px;
+      background: var(--green); box-shadow: 0 0 8px var(--green);
+      transform: scaleX(0); transform-origin: right; transition: transform .3s;
+    }
+    .menu a:hover, .menu a.active { color: #fff; }
+    .menu a:hover::after, .menu a.active::after { transform: scaleX(1); transform-origin: left; }
+    .menu .menu-cta {
+      background: var(--green); color: #000; padding: 10px 20px; border-radius: 999px;
+      box-shadow: 0 0 20px var(--green-glow);
+    }
+    .menu .menu-cta::after { display: none; }
+    .menu .menu-cta:hover { color: #000; }
+    .menu-btn {
+      display: none; width: 46px; height: 46px; border: 1px solid var(--line);
+      border-radius: 12px; background: rgba(0,255,106,.05); cursor: pointer;
       position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 0 20px;
     }
+    .menu-btn span {
+      position: absolute; left: 12px; right: 12px; height: 2px; background: #fff; border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+    .menu-btn span:nth-child(1) { top: 15px; }
+    .menu-btn span:nth-child(2) { top: 22px; }
+    .menu-btn span:nth-child(3) { top: 29px; }
+    .menu-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-btn.open span:nth-child(2) { opacity: 0; }
+    .menu-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    .video-hero__eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 20px;
-      border-radius: 999px;
-      background: rgba(0,255,106,0.1);
-      border: 1px solid rgba(0,255,106,0.3);
-      color: var(--green);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 24px;
-      animation: fadeInDown 1s ease both;
+    /* ═════════ VIDEO HERO ═════════ */
+    .video-hero {
+      position: relative; width: 100%; height: 100vh; height: 100svh; min-height: 620px;
+      overflow: hidden; display: flex; align-items: center; justify-content: center; z-index: 1;
     }
+    .video-hero__bg { position: absolute; inset: 0; z-index: 0; }
+    .video-hero__bg video {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transform: scale(1.08); will-change: transform;
+    }
+    .video-hero__overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        radial-gradient(ellipse at center, transparent 20%, rgba(4,8,10,.7) 100%),
+        linear-gradient(to bottom, rgba(4,8,10,.6) 0%, rgba(4,8,10,.2) 35%, rgba(4,8,10,.3) 65%, rgba(4,8,10,1) 100%);
+    }
+    .video-hero__overlay::after {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.1) 2px, rgba(0,0,0,.1) 4px);
+    }
+    /* pulso de grave atrás do título */
+    .bass-ring {
+      position: absolute; left: 50%; top: 47%; z-index: 1;
+      width: 340px; height: 340px; margin: -170px 0 0 -170px;
+      border-radius: 50%; border: 2px solid rgba(0,255,106,.5);
+      animation: bassRing calc(var(--beat) * 4) cubic-bezier(.2,.6,.3,1) infinite;
+      pointer-events: none;
+    }
+    .bass-ring:nth-child(2) { animation-delay: calc(var(--beat) * 1.33); }
+    .bass-ring:nth-child(3) { animation-delay: calc(var(--beat) * 2.66); }
+    @keyframes bassRing {
+      0% { transform: scale(.4); opacity: .9; }
+      100% { transform: scale(3.2); opacity: 0; }
+    }
+    .rings { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+
+    .video-hero__content { position: relative; z-index: 2; text-align: center; padding: 0 20px; will-change: transform, opacity; }
+    .video-hero__eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 20px; border-radius: 999px;
+      background: rgba(0,255,106,.1); border: 1px solid rgba(0,255,106,.3);
+      color: var(--green); font-size: .78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 22px; backdrop-filter: blur(8px);
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 0 0 rgba(255,59,59,.7); animation: live 1.4s infinite; }
+    @keyframes live { 70% { box-shadow: 0 0 0 10px rgba(255,59,59,0); } 100% { box-shadow: 0 0 0 0 rgba(255,59,59,0); } }
 
     .video-hero__title {
       font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(5rem, 15vw, 12rem);
-      line-height: 0.88;
-      letter-spacing: 4px;
-      margin-bottom: 12px;
-      animation: fadeInDown 1s 0.15s ease both;
-      text-shadow:
-        0 0 80px rgba(0,255,106,0.3),
-        0 4px 40px rgba(0,0,0,0.8);
+      font-size: clamp(5rem, 17vw, 14rem);
+      line-height: .85; letter-spacing: 4px; margin-bottom: 14px;
+      position: relative; display: block; font-weight: 400;
+      text-shadow: 0 0 80px rgba(0,255,106,.3), 0 4px 40px rgba(0,0,0,.8);
     }
+    .video-hero__title .ch {
+      display: inline-block; opacity: 0;
+      transform: translateY(-120%) rotate(-8deg) scale(1.4);
+      filter: blur(8px);
+    }
+    .loaded .video-hero__title .ch {
+      animation: dropIn .8s cubic-bezier(.2,1.4,.4,1) forwards;
+      animation-delay: calc(.9s + var(--i) * .06s);
+    }
+    @keyframes dropIn { to { opacity: 1; transform: none; filter: none; } }
+    .video-hero__title .g { color: var(--green); text-shadow: 0 0 40px var(--green-glow), 0 0 100px rgba(0,255,106,.25), 0 4px 40px rgba(0,0,0,.8); }
 
-    .video-hero__title span {
-      color: var(--green);
-      text-shadow:
-        0 0 40px var(--green-glow),
-        0 0 100px rgba(0,255,106,0.2),
-        0 4px 40px rgba(0,0,0,0.8);
+    /* glitch */
+    .video-hero__title::before, .video-hero__title::after {
+      content: attr(data-text); position: absolute; inset: 0;
+      opacity: 0; pointer-events: none; text-shadow: none;
+    }
+    .video-hero__title::before { color: #ff2fb3; }
+    .video-hero__title::after { color: #00e5ff; }
+    .glitching::before { animation: glitchA .35s steps(2) both; }
+    .glitching::after { animation: glitchB .35s steps(2) both; }
+    @keyframes glitchA {
+      0% { opacity: .8; transform: translate(-6px, 2px); clip-path: inset(10% 0 60% 0); }
+      50% { opacity: .8; transform: translate(5px, -2px); clip-path: inset(55% 0 20% 0); }
+      100% { opacity: 0; transform: none; clip-path: inset(0); }
+    }
+    @keyframes glitchB {
+      0% { opacity: .8; transform: translate(6px, -2px); clip-path: inset(65% 0 5% 0); }
+      50% { opacity: .8; transform: translate(-4px, 3px); clip-path: inset(5% 0 70% 0); }
+      100% { opacity: 0; transform: none; clip-path: inset(0); }
     }
 
     .video-hero__sub {
-      font-size: clamp(0.9rem, 2vw, 1.1rem);
-      color: var(--muted);
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      font-weight: 600;
-      margin-bottom: 36px;
-      animation: fadeInDown 1s 0.3s ease both;
+      font-size: clamp(.85rem, 2vw, 1.05rem); color: var(--muted);
+      letter-spacing: 3px; text-transform: uppercase; font-weight: 600;
+      margin-bottom: 34px; min-height: 1.6em;
     }
+    .video-hero__sub .typed { color: #fff; border-right: 2px solid var(--green); padding-right: 4px; animation: caret .8s steps(1) infinite; }
+    @keyframes caret { 50% { border-color: transparent; } }
+    .video-hero__actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
-    .video-hero__actions {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-      animation: fadeInDown 1s 0.45s ease both;
+    .fade-up { opacity: 0; transform: translateY(30px); }
+    .loaded .fade-up { animation: fadeUp .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: var(--d, 1.4s); }
+    @keyframes fadeUp { to { opacity: 1; transform: none; } }
+    .fade-in { opacity: 0; }
+    .loaded .fade-in { animation: fadeIn 1s 2s forwards; }
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    /* equalizer de rodapé */
+    .hero-eq {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 120px; z-index: 2;
+      display: flex; align-items: flex-end; gap: 3px; padding: 0 3px;
+      pointer-events: none; opacity: .55;
+      -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 100%);
+              mask-image: linear-gradient(to top, #000 0%, transparent 100%);
     }
+    .hero-eq i {
+      flex: 1; height: 20%; border-radius: 3px 3px 0 0;
+      background: linear-gradient(to top, var(--green-dark), var(--green));
+      transform-origin: bottom;
+      animation: eqBar var(--s, .6s) ease-in-out infinite alternate;
+      animation-delay: var(--dl, 0s);
+    }
+    @keyframes eqBar { from { height: var(--lo, 8%); } to { height: var(--hi, 90%); } }
 
-    /* scroll indicator */
     .video-hero__scroll {
-      position: absolute;
-      bottom: 36px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      animation: fadeInDown 1s 0.7s ease both;
-      cursor: pointer;
+      position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+      z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer;
     }
+    .video-hero__scroll span { font-size: .68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--green); font-weight: 700; }
+    .scroll-mouse { width: 26px; height: 42px; border: 2px solid rgba(0,255,106,.5); border-radius: 14px; display: flex; justify-content: center; padding-top: 8px; }
+    .scroll-mouse::before { content: ''; width: 4px; height: 8px; background: var(--green); border-radius: 2px; animation: scrollDot 1.8s ease-in-out infinite; box-shadow: 0 0 8px var(--green-glow); }
+    @keyframes scrollDot { 0% { opacity: 1; transform: translateY(0); } 80% { opacity: 0; transform: translateY(14px); } 100% { opacity: 0; } }
 
-    .video-hero__scroll span {
-      font-size: 0.7rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--green);
-      font-weight: 700;
-    }
-
-    .scroll-mouse {
-      width: 28px;
-      height: 44px;
-      border: 2px solid rgba(0,255,106,0.5);
-      border-radius: 14px;
-      display: flex;
-      justify-content: center;
-      padding-top: 8px;
-    }
-
-    .scroll-mouse::before {
-      content: '';
-      width: 4px;
-      height: 8px;
-      background: var(--green);
-      border-radius: 2px;
-      animation: scrollDot 1.8s ease-in-out infinite;
-      box-shadow: 0 0 8px var(--green-glow);
-    }
-
-    @keyframes scrollDot {
-      0% { opacity: 1; transform: translateY(0); }
-      80% { opacity: 0; transform: translateY(14px); }
-      100% { opacity: 0; transform: translateY(0); }
-    }
-
-    @keyframes fadeInDown {
-      from { opacity: 0; transform: translateY(-30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
- 
-    /* ── SECTIONS ── */
-    .section { padding: 80px 0; position: relative; z-index: 1; }
- 
-    /* ── HERO ── */
-    .hero { padding: 60px 0 80px; }
- 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 50px;
-      align-items: center;
-    }
- 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: rgba(0,255,106,0.08);
-      border: 1px solid rgba(0,255,106,0.25);
-      color: var(--green);
-      margin-bottom: 16px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-    }
- 
-    .hero-text h2 {
-      font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(4rem, 9vw, 7.5rem);
-      line-height: 0.92;
-      margin-bottom: 8px;
-      letter-spacing: 2px;
-    }
- 
-    .hero-text h2 span {
-      color: var(--green);
-      text-shadow: 0 0 40px var(--green-glow), 0 0 80px rgba(0,255,106,0.2);
-    }
- 
-    .hero-subtitle {
-      font-size: 1rem;
-      color: var(--muted);
-      line-height: 1.8;
-      max-width: 500px;
-      margin-bottom: 16px;
-    }
- 
-    .ritmo-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, rgba(0,255,106,0.12), rgba(0,196,78,0.06));
-      border: 1px solid rgba(0,255,106,0.3);
-      border-radius: 10px;
-      padding: 8px 14px;
-      margin-bottom: 28px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--green);
-      letter-spacing: 0.5px;
-    }
- 
-    .ritmo-tag img {
-      width: 44px;
-      filter: drop-shadow(0 0 4px var(--green-glow));
-    }
- 
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
- 
+    /* ═════════ BOTÕES ═════════ */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 14px 26px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      transition: transform 0.25s, box-shadow 0.25s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 15px 28px; border-radius: 999px; font-weight: 700; font-size: .92rem;
+      position: relative; overflow: hidden; isolation: isolate;
+      transition: box-shadow .25s, background .25s, color .25s;
+      will-change: transform;
     }
- 
-    .btn:hover { transform: translateY(-3px); }
- 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--green), var(--green-dark));
-      color: #000;
-      box-shadow: 0 12px 30px rgba(0,255,106,0.3);
+    .btn-primary { background: linear-gradient(135deg, var(--green), var(--green-dark)); color: #000; box-shadow: 0 12px 30px rgba(0,255,106,.3); }
+    .btn-primary::before {
+      content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent);
+      transform: skewX(-20deg); z-index: -1;
+      animation: shine 3.2s ease-in-out infinite;
     }
- 
-    .btn-primary:hover { box-shadow: 0 18px 40px rgba(0,255,106,0.45); }
- 
-    .btn-secondary {
-      border: 1px solid rgba(0,255,106,0.2);
-      background: rgba(0,255,106,0.05);
-      color: var(--text);
+    @keyframes shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+    .btn-primary:hover { box-shadow: 0 18px 50px rgba(0,255,106,.55); }
+    .btn-secondary { border: 1px solid rgba(0,255,106,.3); background: rgba(0,255,106,.06); color: #fff; backdrop-filter: blur(8px); }
+    .btn-secondary:hover { background: rgba(0,255,106,.16); border-color: var(--green); }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ═════════ FITAS (MARQUEE) ═════════ */
+    .tapes { position: relative; height: 190px; overflow: hidden; z-index: 2; margin-top: -40px; }
+    .tape {
+      position: absolute; left: -5%; width: 110%; top: 50%;
+      padding: 14px 0; overflow: hidden; white-space: nowrap;
+      font-family: "Bebas Neue"; font-size: clamp(1.6rem, 3.5vw, 2.6rem); letter-spacing: 2px;
     }
- 
-    /* ── HERO VISUAL ── */
-    .hero-visual { position: relative; }
- 
-    .poster {
-      width: 100%;
-      border-radius: 28px;
+    .tape--a { background: var(--green); color: #000; transform: translateY(-50%) rotate(-3deg); box-shadow: 0 0 40px var(--green-glow); z-index: 2; }
+    .tape--b { background: #0b0f0d; color: var(--green); border-block: 1px solid var(--line); transform: translateY(-50%) rotate(3deg); }
+    .tape__track { display: inline-flex; animation: marquee 22s linear infinite; }
+    .tape--b .tape__track { animation-direction: reverse; animation-duration: 28s; }
+    .tape__track span { padding: 0 22px; display: inline-flex; align-items: center; gap: 44px; }
+    .tape__track span::after { content: '✦'; font-size: .7em; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ═════════ SECTIONS ═════════ */
+    .section { padding: 100px 0; position: relative; z-index: 1; }
+    .section-title { text-align: center; margin-bottom: 50px; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--green); text-transform: uppercase; letter-spacing: 3px;
+      font-size: .76rem; font-weight: 700; margin-bottom: 12px;
+    }
+    .tag::before, .tag::after { content: ''; width: 24px; height: 1px; background: currentColor; opacity: .6; }
+    .section-title h3, .big-title {
+      font-family: "Bebas Neue", sans-serif; font-weight: 400;
+      font-size: clamp(2.8rem, 7vw, 5.2rem); letter-spacing: 2px; line-height: .95; margin-bottom: 14px;
+    }
+    .section-title p { color: var(--muted); max-width: 600px; margin: 0 auto; line-height: 1.8; }
+    .hl { color: var(--green); text-shadow: 0 0 30px var(--green-glow); }
+
+    /* título que revela linha a linha */
+    .split .w { display: inline-block; overflow: hidden; vertical-align: top; }
+    .split .w > span { display: inline-block; transform: translateY(105%); transition: transform .9s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * .07s); }
+    .split.show .w > span, .no-js .split .w > span { transform: none; }
+    .split.done .w { overflow: visible; }
+    .split .w { padding-top: .14em; margin-top: -.14em; }
+
+    /* reveals */
+    .reveal { transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1), clip-path 1.1s cubic-bezier(.7,0,.2,1); transition-delay: var(--d, 0s); }
+    .js .reveal { opacity: 0; transform: translateY(40px); }
+    .js .reveal.from-left { transform: translateX(-60px); }
+    .js .reveal.from-right { transform: translateX(60px); }
+    .js .reveal.zoom { transform: scale(.85); }
+    .js .reveal.wipe { opacity: 1; transform: none; clip-path: inset(0 0 100% 0); }
+    .js .reveal.show { opacity: 1; transform: none; }
+    .js .reveal.wipe.show { clip-path: inset(0 0 0 0); }
+
+    /* ═════════ RETROSPECTIVA 2026 ═════════ */
+    .wrapped {
+      background:
+        radial-gradient(ellipse at 80% 100%, rgba(120,90,255,.18), transparent 55%),
+        radial-gradient(ellipse at 0% 0%, rgba(0,255,106,.08), transparent 50%);
       overflow: hidden;
-      box-shadow: 0 0 80px rgba(0,255,106,0.15), 0 40px 80px rgba(0,0,0,0.6);
-      border: 1px solid rgba(0,255,106,0.12);
     }
- 
-    .poster img {
-      width: 100%;
-      height: 560px;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
- 
-    .bubble {
-      position: absolute;
-      top: 24px;
-      right: -20px;
-      background: rgba(4, 8, 10, 0.96);
-      border: 1px solid rgba(0,255,106,0.25);
-      padding: 14px 16px;
-      border-radius: 18px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 20px rgba(0,255,106,0.1);
-      max-width: 172px;
-      z-index: 2;
-      animation: float 3.5s ease-in-out infinite;
-    }
- 
-    .bubble span { display: block; font-size: 11px; color: var(--green); margin-bottom: 5px; }
-    .bubble strong { font-size: 14px; color: #fff; line-height: 1.4; }
- 
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
- 
-    /* ── RITMO CUIABÁ SECTION ── */
-    .ritmo-section {
-      background: linear-gradient(180deg, transparent, rgba(0,255,106,0.03), transparent);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 80px 0;
-    }
- 
-    .ritmo-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
- 
-    .ritmo-content .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, rgba(0,255,106,0.15), rgba(0,196,78,0.08));
-      border: 1px solid rgba(0,255,106,0.35);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--green);
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
- 
-    .ritmo-content h3 {
-      font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(2.8rem, 5vw, 4.5rem);
-      line-height: 1;
-      letter-spacing: 2px;
-      margin-bottom: 8px;
-    }
- 
-    .ritmo-content h3 span { color: var(--green); }
- 
-    .ritmo-content p {
-      color: var(--muted);
-      line-height: 1.85;
-      margin-bottom: 28px;
-      font-size: 1rem;
-    }
- 
-    .ritmo-features {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 32px;
-    }
- 
-    .ritmo-feature {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.92rem;
-      font-weight: 500;
-    }
- 
-    .ritmo-feature::before {
-      content: '✓';
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
+    .wrapped-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: center; }
+    .disc-wrap { position: relative; width: min(440px, 100%); aspect-ratio: 1; margin: 0 auto; }
+    .disc-ring {
+      position: absolute; inset: -14%;
       border-radius: 50%;
-      background: rgba(0,255,106,0.12);
-      border: 1px solid rgba(0,255,106,0.3);
-      color: var(--green);
-      font-size: 0.78rem;
-      flex-shrink: 0;
+      background: conic-gradient(from 0deg, #2b6a1a, #c9f05b, #f5c842, #4a2bff, #b9b4ff, #1aa35a, #2b6a1a);
+      filter: blur(28px); opacity: .75;
+      animation: spin 9s linear infinite;
     }
- 
-    .ritmo-visual { position: relative; }
- 
-    .ritmo-poster-wrap {
-      border-radius: 28px;
+    .disc-ring.sharp {
+      inset: -4%; filter: none; opacity: 1;
+      -webkit-mask: radial-gradient(circle, transparent 66%, #000 67%);
+              mask: radial-gradient(circle, transparent 66%, #000 67%);
+      animation-duration: 6s; animation-direction: reverse;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .disc-photo {
+      position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
+      border: 3px solid rgba(185,180,255,.5);
+      box-shadow: 0 30px 80px rgba(0,0,0,.6);
+    }
+    .disc-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; transform: scale(1.1); transition: transform 1.2s; }
+    .disc-wrap:hover .disc-photo img { transform: scale(1.18); }
+    .wrapped-year {
+      position: absolute; right: -6%; bottom: 4%;
+      font-family: "Bebas Neue"; font-size: 4.4rem; line-height: 1; color: #000;
+      background: var(--lilac); padding: 6px 18px 0; border-radius: 14px;
+      transform: rotate(-8deg); box-shadow: 0 20px 40px rgba(0,0,0,.5);
+      animation: wobble 3s ease-in-out infinite;
+    }
+    @keyframes wobble { 0%,100% { transform: rotate(-8deg) translateY(0); } 50% { transform: rotate(-4deg) translateY(-8px); } }
+
+    .wrapped-name { color: var(--lilac); font-weight: 800; font-size: 1.3rem; margin-bottom: 30px; letter-spacing: .5px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 34px; }
+    .stat {
+      position: relative; padding: 22px 22px 18px;
+      border-radius: 22px; background: rgba(185,180,255,.06); border: 1px solid rgba(185,180,255,.18);
+      overflow: hidden; transition: transform .35s, border-color .35s, background .35s;
+    }
+    .stat:hover { transform: translateY(-6px); border-color: rgba(185,180,255,.5); background: rgba(185,180,255,.1); }
+    .stat::after {
+      content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+      background: linear-gradient(90deg, var(--lilac), var(--green));
+      transform: scaleX(0); transform-origin: left; transition: transform 1.6s cubic-bezier(.2,.8,.2,1) .3s;
+    }
+    .stat.show::after { transform: scaleX(var(--fill, 1)); }
+    .stat .num {
+      font-family: "Poppins"; font-weight: 900; color: var(--lilac);
+      font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1; letter-spacing: -2px;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .stat .num small { font-size: .62em; letter-spacing: -1px; }
+    .stat .lbl { color: #d8d5ff; font-size: 1.05rem; font-weight: 500; margin-top: 6px; }
+    .wrapped-note { margin-top: 26px; color: var(--muted); font-size: .9rem; }
+
+    /* ═════════ DESTAQUE PANGARÉ ═════════ */
+    .feature {
+      background: radial-gradient(ellipse at 30% 50%, rgba(40,90,255,.18), transparent 55%), radial-gradient(ellipse at 90% 20%, rgba(255,143,122,.1), transparent 45%);
       overflow: hidden;
-      box-shadow: 0 0 60px rgba(0,255,106,0.18), 0 30px 60px rgba(0,0,0,0.6);
-      border: 1px solid rgba(0,255,106,0.15);
     }
- 
-    .ritmo-poster-wrap img {
-      width: 100%;
-      height: 580px;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
+    .feature-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 60px; align-items: center; }
+    .record { position: relative; width: min(420px, 66%); aspect-ratio: 1; }
+    .record__vinyl {
+      position: absolute; inset: 3%; border-radius: 50%;
+      background:
+        radial-gradient(circle, #000 0 2.2%, transparent 2.3%),
+        radial-gradient(circle, transparent 0 17%, #000 17.2% 18.5%, transparent 18.7%),
+        repeating-radial-gradient(circle, #1b1b1f 0 2px, #2c2c33 3px 4px),
+        #1a1a1a;
+      box-shadow: 0 30px 60px rgba(0,0,0,.6), 0 0 60px rgba(40,90,255,.45), 0 0 0 2px rgba(255,255,255,.12), inset 0 0 0 3px #000;
+      transition: transform 1.6s cubic-bezier(.2,.8,.2,1);
+      z-index: 0;
     }
- 
-    .ritmo-logo-overlay {
-      position: absolute;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(4,8,10,0.9);
-      border: 1px solid rgba(0,255,106,0.25);
-      border-radius: 16px;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      backdrop-filter: blur(12px);
-      white-space: nowrap;
+    .record__vinyl::before {
+      content: ''; position: absolute; inset: 32%; border-radius: 50%;
+      background: url("img/web/pangare-automotivo.jpg") center/cover;
+      animation: spin 3.2s linear infinite;
     }
- 
-    .ritmo-logo-overlay img { width: 60px; filter: drop-shadow(0 0 6px var(--green-glow)); }
-    .ritmo-logo-overlay span { font-size: 0.78rem; color: var(--green); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
- 
-    /* ── SECTION TITLES ── */
-    .section-title {
-      text-align: center;
-      margin-bottom: 40px;
+    .record__vinyl::after {
+      content: ''; position: absolute; inset: 0; border-radius: 50%;
+      background: conic-gradient(from 30deg, transparent 0 10%, rgba(255,255,255,.22) 14%, transparent 20% 60%, rgba(120,160,255,.18) 64%, transparent 70%);
     }
- 
-    .section-title .tag {
-      display: inline-block;
-      color: var(--green);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 10px;
+    .record__sleeve {
+      position: relative; z-index: 1; width: 100%; height: 100%;
+      border-radius: 10px; overflow: hidden;
+      box-shadow: 0 40px 80px rgba(0,0,0,.6), 0 0 60px rgba(40,90,255,.35);
     }
- 
-    .section-title h3 {
-      font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(2.4rem, 5vw, 4rem);
-      letter-spacing: 2px;
-      margin-bottom: 12px;
+    .record__sleeve img { width: 100%; height: 100%; object-fit: cover; }
+    .record__sleeve::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.25) 45%, transparent 60%);
+      transform: translateX(-100%); transition: transform 1.2s;
     }
- 
-    .section-title p {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto;
-      line-height: 1.8;
+    .record:hover .record__sleeve::after { transform: translateX(100%); }
+    .record.show .record__vinyl { transform: translateX(62%); }
+
+    .feature .kicker { color: var(--coral); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: .8rem; margin-bottom: 10px; display: block; }
+    .feature h3 { font-family: "Bebas Neue"; font-weight: 400; font-size: clamp(3rem, 7vw, 5.4rem); line-height: .9; letter-spacing: 1px; margin-bottom: 10px; }
+    .feature h3 em { font-style: normal; color: var(--gold); text-shadow: 0 0 30px rgba(245,200,66,.35); }
+    .credits { color: var(--muted); font-size: .88rem; margin-bottom: 28px; line-height: 1.7; }
+    .credits b { color: #fff; }
+    .rows { margin-bottom: 30px; }
+    .row {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      padding: 14px 0; border-top: 2px dotted rgba(255,143,122,.35);
     }
- 
-    /* ── GRIDS ── */
-    .music-grid, .info-grid, .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+    .row:last-child { border-bottom: 2px dotted rgba(255,143,122,.35); }
+    .row .num { font-weight: 900; color: var(--coral); font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -1px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .row .lbl { color: var(--coral); font-weight: 600; font-size: 1.1rem; }
+
+    /* ═════════ HERO 2 / SOBRE ═════════ */
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
+      background: rgba(0,255,106,.08); border: 1px solid rgba(0,255,106,.25); color: var(--green);
+      margin-bottom: 18px; font-size: .82rem; font-weight: 600;
     }
- 
-    /* ── CARDS ── */
+    .hero-text p.lead { font-size: 1.05rem; color: var(--muted); line-height: 1.85; max-width: 520px; margin-bottom: 18px; }
+    .ritmo-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, rgba(0,255,106,.12), rgba(0,196,78,.06));
+      border: 1px solid rgba(0,255,106,.3); border-radius: 10px; padding: 8px 14px; margin-bottom: 28px;
+      font-size: .82rem; font-weight: 700; color: var(--green);
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-visual { position: relative; perspective: 1000px; }
+    .poster {
+      border-radius: 28px; overflow: hidden; position: relative;
+      box-shadow: 0 0 80px rgba(0,255,106,.15), 0 40px 80px rgba(0,0,0,.6);
+      border: 1px solid rgba(0,255,106,.15);
+      transform-style: preserve-3d; transition: transform .2s ease-out;
+    }
+    .poster img { width: 100%; height: 600px; object-fit: cover; object-position: center top; }
+    .poster::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255,255,255,.18), transparent 45%);
+      mix-blend-mode: overlay;
+    }
+    .bubble {
+      position: absolute; top: 28px; right: -24px; z-index: 2;
+      background: rgba(4,8,10,.92); border: 1px solid rgba(0,255,106,.3);
+      padding: 14px 18px; border-radius: 18px; backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.5), 0 0 20px rgba(0,255,106,.12);
+      max-width: 200px; animation: float 3.5s ease-in-out infinite;
+    }
+    .bubble.b2 { top: auto; bottom: 40px; right: auto; left: -28px; animation-delay: -1.7s; border-color: rgba(245,200,66,.35); }
+    .bubble span { display: block; font-size: 11px; color: var(--green); margin-bottom: 4px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .bubble.b2 span { color: var(--gold); }
+    .bubble strong { font-size: 15px; line-height: 1.35; display: block; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 70px; }
+
+    /* ═════════ CARDS ═════════ */
     .card {
-      background: linear-gradient(160deg, rgba(0,255,106,0.06), rgba(0,0,0,0.3));
-      border: 1px solid rgba(0,255,106,0.1);
-      border-radius: 24px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
-      overflow: hidden;
-      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+      background: linear-gradient(160deg, rgba(0,255,106,.06), rgba(0,0,0,.3));
+      border: 1px solid rgba(0,255,106,.1); border-radius: 24px; padding: 26px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.4);
+      position: relative; overflow: hidden;
+      transition: border-color .3s, box-shadow .3s;
     }
- 
-    .card:hover {
-      border-color: rgba(0,255,106,0.3);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px rgba(0,255,106,0.08);
-      transform: translateY(-4px);
+    .card::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+      background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(0,255,106,.12), transparent 40%);
     }
- 
-    .card-img {
-      width: 100%;
-      height: 280px;
-      object-fit: cover;
-      border-radius: 16px;
-      margin-bottom: 18px;
-      transition: transform 0.4s;
+    .card:hover { border-color: rgba(0,255,106,.35); box-shadow: 0 25px 60px rgba(0,0,0,.5), 0 0 30px rgba(0,255,106,.1); }
+    .card:hover::before { opacity: 1; }
+    .card h4 { font-size: 1.2rem; margin-bottom: 8px; font-weight: 700; }
+    .card p { color: var(--muted); line-height: 1.75; font-size: .92rem; }
+    .card .ico {
+      width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 18px;
+      background: rgba(0,255,106,.1); border: 1px solid rgba(0,255,106,.25); font-size: 1.5rem;
+      transition: transform .5s cubic-bezier(.2,1.6,.4,1);
     }
- 
-    .card:hover .card-img { transform: scale(1.04); }
- 
-    .card h4 {
-      font-size: 1.25rem;
-      margin-bottom: 8px;
-      font-weight: 700;
+    .card:hover .ico { transform: rotate(-12deg) scale(1.15); }
+
+    /* ═════════ RITMO CUIABÁ ═════════ */
+    .ritmo-section { background: linear-gradient(180deg, transparent, rgba(0,255,106,.04), transparent); }
+    .ritmo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, rgba(0,255,106,.15), rgba(0,196,78,.08));
+      border: 1px solid rgba(0,255,106,.35); border-radius: 999px; padding: 6px 14px;
+      font-size: .76rem; font-weight: 700; color: var(--green); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 20px;
     }
- 
-    .card p { color: var(--muted); line-height: 1.75; font-size: 0.92rem; }
- 
-    /* ── DIVIDER ── */
-    .divider {
-      border: none;
-      height: 1px;
-      background: var(--line);
-      margin: 0;
+    .ritmo-content p { color: var(--muted); line-height: 1.85; margin-bottom: 28px; }
+    .ritmo-features { display: flex; flex-direction: column; gap: 14px; margin-bottom: 34px; }
+    .ritmo-feature { display: flex; align-items: center; gap: 12px; font-size: .94rem; font-weight: 500; }
+    .ritmo-feature::before {
+      content: '✓'; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(0,255,106,.12); border: 1px solid rgba(0,255,106,.3); color: var(--green); font-size: .8rem; flex-shrink: 0;
     }
- 
-    /* ── CONTACT ── */
-    .btn-contact {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 16px;
-      padding: 12px 20px;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      transition: opacity 0.2s, transform 0.2s;
+    .js .ritmo-feature { opacity: 0; transform: translateX(-20px); transition: opacity .6s, transform .6s; transition-delay: calc(.2s + var(--i) * .12s); }
+    .js .ritmo-features.show .ritmo-feature { opacity: 1; transform: none; }
+    .ritmo-visual { position: relative; }
+    .stack { position: relative; height: 620px; }
+    .stack img {
+      position: absolute; width: 62%; height: 88%; object-fit: cover; border-radius: 24px;
+      border: 1px solid rgba(0,255,106,.2); box-shadow: 0 30px 60px rgba(0,0,0,.6);
+      transition: transform 1s cubic-bezier(.2,.8,.2,1);
     }
- 
-    .btn-contact:hover { opacity: 0.85; transform: translateY(-2px); }
-    .whatsapp { background: #25D366; color: #000; }
-    .instagram { background: linear-gradient(45deg, #ff2fb3, #7c3aed); color: #fff; }
-    .email { background: #333; color: #fff; }
- 
-    /* ── SPOTIFY ── */
+    .stack img:nth-child(1) { left: 0; top: 6%; transform: rotate(-8deg) translateX(30%); }
+    .stack img:nth-child(2) { right: 0; top: 0; transform: rotate(7deg) translateX(-30%); }
+    .stack img:nth-child(3) { left: 19%; top: 10%; z-index: 2; box-shadow: 0 0 60px rgba(0,255,106,.25), 0 30px 60px rgba(0,0,0,.7); }
+    .stack.show img:nth-child(1) { transform: rotate(-9deg) translateX(-4%); }
+    .stack.show img:nth-child(2) { transform: rotate(8deg) translateX(4%); }
+    .stack:hover img:nth-child(1) { transform: rotate(-13deg) translateX(-10%); }
+    .stack:hover img:nth-child(2) { transform: rotate(12deg) translateX(10%); }
+    .stack:hover img:nth-child(3) { transform: translateY(-10px) scale(1.02); }
+
+    /* ═════════ MÚSICAS ═════════ */
+    .music-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .track { padding: 18px; perspective: 900px; }
+    .track .media { position: relative; aspect-ratio: 1; margin-bottom: 18px; transition: transform .2s ease-out; }
+    .track .disc {
+      position: absolute; top: 5%; right: 0; width: 90%; aspect-ratio: 1;
+      transition: transform .7s cubic-bezier(.2,.8,.2,1);
+    }
+    .track .disc::before {
+      content: ''; position: absolute; inset: 0; border-radius: 50%;
+      background:
+        radial-gradient(circle, var(--green) 0 4%, #000 4.5% 6%, transparent 6.5%),
+        radial-gradient(circle, transparent 0 16%, #000 16.5% 18%, transparent 18.5%),
+        conic-gradient(from 20deg, transparent 0 8%, rgba(255,255,255,.14) 12%, transparent 18% 58%, rgba(255,255,255,.1) 62%, transparent 68%),
+        repeating-radial-gradient(circle, #141414 0 2px, #222 3px 4px);
+      animation: spin 2.5s linear infinite paused;
+    }
+    .track .cover {
+      position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; border-radius: 14px;
+      box-shadow: 0 15px 30px rgba(0,0,0,.5);
+      transition: transform .7s cubic-bezier(.2,.8,.2,1);
+    }
+    .track:hover .cover { transform: translateX(-14%) rotate(-3deg); }
+    .track:hover .disc { transform: translateX(14%); }
+    .track:hover .disc::before { animation-play-state: running; }
+    .track .play {
+      position: absolute; z-index: 2; right: 12px; bottom: 12px; width: 48px; height: 48px; border-radius: 50%;
+      background: var(--green); color: #000; display: grid; place-items: center;
+      box-shadow: 0 10px 25px rgba(0,255,106,.5);
+      opacity: 0; transform: translateY(12px) scale(.8); transition: opacity .3s, transform .4s cubic-bezier(.2,1.6,.4,1);
+    }
+    .track:hover .play { opacity: 1; transform: none; }
+    .track .meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .track .mini-eq { display: flex; gap: 2px; height: 16px; align-items: flex-end; opacity: 0; transition: opacity .3s; }
+    .track .mini-eq i { width: 3px; background: var(--green); animation: eq .45s ease-in-out infinite alternate; }
+    .track .mini-eq i:nth-child(2) { animation-delay: -.2s; } .track .mini-eq i:nth-child(3) { animation-delay: -.35s; }
+    .track:hover .mini-eq { opacity: 1; }
+    .track .new { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: 1px; background: var(--gold); color: #000; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+
+    /* ═════════ GALERIA HORIZONTAL ═════════ */
+    .gallery { position: relative; z-index: 1; }
+    .gallery__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+    .gallery__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 34px; }
+    .gallery__head .big-title { margin: 0; }
+    .gallery__count { font-family: "Bebas Neue"; font-size: 1.4rem; color: var(--muted); letter-spacing: 2px; }
+    .gallery__count b { color: var(--green); font-weight: 400; font-size: 2.4rem; }
+    .gallery__track { display: flex; gap: 26px; padding-left: max(16px, calc((100vw - var(--max)) / 2)); padding-right: 10vw; will-change: transform; }
+    .shot {
+      flex: 0 0 auto; width: clamp(220px, min(24vw, 38vh), 340px); aspect-ratio: 9/14; border-radius: 22px; overflow: hidden;
+      position: relative; border: 1px solid rgba(0,255,106,.15); background: #0b0f0d;
+    }
+    .shot:nth-child(even) { transform: translateY(40px); }
+    .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s, filter .8s; filter: grayscale(.6) contrast(1.05); }
+    .shot:hover img { transform: scale(1.08); filter: none; }
+    .shot::after {
+      content: ''; position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none;
+    }
+    .shot.flash::after { animation: flash .6s ease-out; }
+    @keyframes flash { 0% { opacity: .85; } 100% { opacity: 0; } }
+    .shot figcaption {
+      position: absolute; left: 14px; bottom: 12px; font-family: "Bebas Neue"; letter-spacing: 2px; font-size: 1.1rem;
+      color: #fff; text-shadow: 0 2px 10px #000;
+    }
+    .shot figcaption b { color: var(--green); font-weight: 400; }
+
+    /* ═════════ AGENDA ═════════ */
+    .agenda-list { display: flex; flex-direction: column; gap: 16px; max-width: 900px; margin: 0 auto; }
+    .event {
+      display: grid; grid-template-columns: 130px 1fr auto; align-items: center; gap: 26px;
+      padding: 22px 28px;
+    }
+    .event .date { font-family: "Bebas Neue"; font-size: 1.9rem; line-height: 1; color: var(--green); letter-spacing: 1px; }
+    .event .date small { display: block; font-family: "Poppins"; font-size: .7rem; color: var(--muted); letter-spacing: 2px; margin-top: 4px; }
+    .event h4 { margin-bottom: 2px; }
+    .event .go {
+      width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+      border: 1px solid rgba(0,255,106,.3); color: var(--green); transition: background .3s, color .3s, transform .4s;
+    }
+    .event:hover .go { background: var(--green); color: #000; transform: rotate(-45deg); }
+    .event.open { border-style: dashed; border-color: rgba(0,255,106,.35); }
+
+    /* ═════════ SPOTIFY ═════════ */
     .spotify-box {
-      max-width: 640px;
-      margin: 0 auto;
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(0,255,106,0.06);
+      max-width: 720px; margin: 0 auto; border-radius: 24px; padding: 14px;
+      background: linear-gradient(160deg, rgba(0,255,106,.08), rgba(0,0,0,.4));
       border: 1px solid var(--line);
+      box-shadow: 0 30px 60px rgba(0,0,0,.5), 0 0 40px rgba(0,255,106,.08);
     }
- 
-    /* ── AGENDA ── */
-    .agenda-card {
-      background: linear-gradient(135deg, rgba(0,255,106,0.08), rgba(0,0,0,0.4));
-      border: 1px solid rgba(0,255,106,0.2);
+    .spotify-box iframe { display: block; border: 0; border-radius: 14px; }
+
+    /* ═════════ CONTATO ═════════ */
+    .contact { overflow: hidden; }
+    #wave { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .5; }
+    .contact-hero { text-align: center; margin-bottom: 60px; }
+    .contratar {
+      font-family: "Bebas Neue"; font-weight: 400; font-size: clamp(4.5rem, 16vw, 12rem); line-height: .85;
+      color: transparent; -webkit-text-stroke: 2px var(--green);
+      display: inline-block; position: relative; letter-spacing: 4px;
+      filter: drop-shadow(0 0 18px rgba(0,255,106,.35));
     }
- 
-    .agenda-date {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(0,255,106,0.1);
-      border: 1px solid rgba(0,255,106,0.25);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--green);
-      margin-bottom: 12px;
-      letter-spacing: 1px;
+    .contratar::after {
+      content: attr(data-text); position: absolute; inset: 0;
+      -webkit-text-stroke: 0;
+      background: linear-gradient(90deg, var(--green), var(--gold), var(--green)) 0 0 / 200% 100%;
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path .7s cubic-bezier(.7,0,.2,1);
+      animation: sweep 3s linear infinite;
     }
- 
-    /* ── REVEAL ANIMATIONS ── */
-    .reveal {
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+    .contratar:hover::after { clip-path: inset(0 0 0 0); }
+    @keyframes sweep { to { background-position: 200% 0; } }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .btn-contact {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 12px 20px;
+      border-radius: 14px; font-weight: 700; font-size: .88rem; transition: transform .25s, box-shadow .25s;
     }
- 
-    .js .reveal {
-      opacity: 0;
-      transform: translateY(28px);
+    .btn-contact:hover { transform: translateY(-3px); }
+    .whatsapp { background: #25D366; color: #000; }
+    .whatsapp:hover { box-shadow: 0 12px 30px rgba(37,211,102,.4); }
+    .instagram { background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf); color: #fff; }
+    .instagram:hover { box-shadow: 0 12px 30px rgba(214,41,118,.4); }
+
+    /* botão flutuante whatsapp */
+    .fab {
+      position: fixed; right: 20px; bottom: 20px; z-index: 900;
+      width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center;
+      background: #25D366; color: #000; box-shadow: 0 10px 30px rgba(37,211,102,.5);
+      transform: scale(0); transition: transform .5s cubic-bezier(.2,1.6,.4,1);
     }
- 
-    .js .reveal.show {
-      opacity: 1;
-      transform: translateY(0);
+    .fab.on { transform: scale(1); }
+    .fab::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25D366; animation: fabPing 2s infinite; }
+    @keyframes fabPing { from { transform: scale(1); opacity: .8; } to { transform: scale(1.7); opacity: 0; } }
+    .fab svg { width: 30px; height: 30px; }
+
+    /* ═════════ FOOTER ═════════ */
+    footer { position: relative; z-index: 1; border-top: 1px solid var(--line); padding: 60px 0 30px; overflow: hidden; }
+    .footer-logo { width: min(820px, 90%); margin: 0 auto 30px; opacity: .1; transition: opacity .5s; }
+    footer:hover .footer-logo { opacity: .25; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: .82rem; }
+    .footer-row strong { color: var(--green); }
+    .socials { display: flex; gap: 10px; }
+    .socials a {
+      width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+      border: 1px solid var(--line); color: #fff; transition: background .3s, color .3s, transform .3s;
     }
- 
-    /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 32px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.82rem;
-      position: relative;
-      z-index: 1;
+    .socials a:hover { background: var(--green); color: #000; transform: translateY(-4px); }
+    .socials svg { width: 18px; height: 18px; }
+
+    /* ═════════ RESPONSIVO ═════════ */
+    @media (max-width: 1080px) {
+      .music-grid { grid-template-columns: repeat(2, 1fr); }
     }
- 
-    footer strong { color: var(--green); }
- 
-    /* ── RESPONSIVE ── */
     @media (max-width: 980px) {
-      .hero-grid, .ritmo-grid, .music-grid, .info-grid, .contact-grid {
-        grid-template-columns: 1fr;
-      }
-      .poster img, .ritmo-poster-wrap img { height: 400px; }
-      .bubble { right: 12px; }
+      .hero-grid, .ritmo-grid, .wrapped-grid, .feature-grid, .info-grid, .contact-grid { grid-template-columns: 1fr; }
+      .wrapped-grid, .feature-grid { gap: 60px; }
+      .poster img { height: 460px; }
+      .bubble { right: 12px; } .bubble.b2 { left: 12px; }
+      .record { margin: 0; width: min(340px, 58%); }
+      .stack { height: 520px; }
+      .feature-grid .record-col { order: -1; }
     }
- 
     @media (max-width: 760px) {
-      .nav { min-height: 72px; }
-      .menu-btn { display: grid; place-items: center; }
+      .section { padding: 76px 0; }
+      .nav { min-height: 68px; }
+      .brand img { height: 36px; }
+      .menu-btn { display: block; }
       .menu {
-        position: absolute;
-        top: 72px;
-        left: 16px;
-        right: 16px;
-        background: rgba(4, 8, 10, 0.97);
-        border: 1px solid var(--line);
-        border-radius: 20px;
-        padding: 16px;
-        display: none;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
+        position: absolute; top: 72px; left: 16px; right: 16px;
+        background: rgba(4,8,10,.97); border: 1px solid var(--line); border-radius: 20px; padding: 20px;
+        flex-direction: column; align-items: flex-start; gap: 16px;
+        opacity: 0; transform: translateY(-10px) scale(.98); pointer-events: none;
+        transition: opacity .3s, transform .3s;
       }
-      .menu.open { display: flex; }
-      .hero-text h2 { font-size: clamp(3rem, 17vw, 5rem); }
-      .poster img { height: 340px; }
-      .ritmo-poster-wrap img { height: 360px; }
-      .video-hero__title { font-size: clamp(4rem, 18vw, 8rem); }
+      .menu.open { opacity: 1; transform: none; pointer-events: auto; }
+      .menu a { font-size: 1rem; }
+      .stats { gap: 14px; }
+      .stat { padding: 16px 14px 14px; }
+      .stat .lbl { font-size: .9rem; }
+      .stat .num { font-size: 1.9rem; letter-spacing: -1px; }
+      .music-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .track { padding: 10px; }
+      .track h4 { font-size: .95rem; }
+      .track p { font-size: .8rem; }
+      .poster img { height: 400px; }
+      .stack { height: 420px; }
+      .event { grid-template-columns: 1fr auto; gap: 10px 16px; padding: 18px; }
+      .event .date { grid-column: 1 / -1; }
+      .tapes { height: 140px; }
+      .wrapped-year { font-size: 3rem; right: 0; }
+      .gallery__track { gap: 16px; padding-right: 16px; }
+      .gallery__head { margin-bottom: 24px; }
+      .shot { width: min(74vw, 46svh); }
+      .shot:nth-child(even) { transform: translateY(24px); }
+    }
+
+    @media (hover: none) {
+      .shot img { filter: none; }
+      .track .disc { transform: translateX(12%); }
+      .track .disc::before { animation-play-state: running; }
+      .track .cover { transform: translateX(-6%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      html { scroll-behavior: auto; }
+      .bass-ring, .hero-eq { display: none; }
     }
   </style>
 </head>
-<body class="no-js">
- 
+<body class="loading">
+
+  <!-- PRELOADER -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__half loader__half--top"></div>
+    <div class="loader__half loader__half--bottom"></div>
+    <div class="loader__inner">
+      <img src="img/web/logo-branco.png" alt="" class="loader__logo">
+      <div class="loader__eq" id="loaderEq"></div>
+      <div class="loader__txt">AUMENTA O SOM · <b id="loaderPct">0</b>%</div>
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+
   <!-- HEADER -->
-  <header class="header">
+  <header class="header" id="header">
     <div class="container nav">
-      <a href="#inicio" class="brand">
-        <img src="img/ChatGPT Image 2 de abr. de 2026, 17_04_51.png" alt="Logo Kaelzinho" class="brand-logo">
-        <div class="brand-text">
-          <h1>MC KAELZINHO</h1>
-          <span>01 de Cuiabá</span>
-        </div>
+      <a href="#inicio" class="brand" aria-label="MC Kaelzinho — início">
+        <img src="img/web/logo-branco.png" alt="MC Kaelzinho">
       </a>
- 
-      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
- 
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
       <nav class="menu" id="menu">
-        <a href="#inicio">Início</a>
+        <a href="#retrospectiva">2026</a>
+        <a href="#destaque">Lançamento</a>
         <a href="#ritmo">Ritmo De Cuiabá</a>
         <a href="#musicas">Músicas</a>
-        <a href="#sobre">Sobre</a>
+        <a href="#galeria">Fotos</a>
         <a href="#agenda">Agenda</a>
-        <a href="#spotify">Spotify</a>
         <a href="#contato">Contato</a>
+        <a href="https://wa.me/556692656129" target="_blank" rel="noopener" class="menu-cta">Contratar</a>
       </nav>
     </div>
   </header>
- 
-  <!-- RITMO CUIABÁ TOP BANNER -->
-  <div class="ritmo-banner">
-    <div class="container ritmo-banner-inner">
-      <img src="img/ritmo-cuiaba-logo.png" alt="Ritmo Cuiabá" class="ritmo-banner-logo" onerror="this.style.display='none'">
-      <span class="ritmo-banner-text">🔥 MC Kaelzinho agora é <strong>Artista Oficial da Ritmo De Cuiabá</strong></span>
-    </div>
-  </div>
 
   <!-- ══ VIDEO HERO ══ -->
   <section class="video-hero" id="inicio">
     <div class="video-hero__bg">
-      <video autoplay muted loop playsinline preload="auto">
+      <video autoplay muted loop playsinline preload="auto" poster="img/web/ewfewef787.jpg">
         <source src="img/clipekael.mp4" type="video/mp4">
       </video>
     </div>
-
     <div class="video-hero__overlay"></div>
-    <div class="video-hero__glow-bottom"></div>
+    <div class="rings"><div class="bass-ring"></div><div class="bass-ring"></div><div class="bass-ring"></div></div>
 
-    <div class="video-hero__content">
-      <div class="video-hero__eyebrow">🔥 Levando o "Ritmo De Cuiabá" para o mundo</div>
-      <h2 class="video-hero__title">KAEL<span>ZINHO</span></h2>
-      <p class="video-hero__sub">MC · 01 de Cuiabá · Artista Oficial Ritmo De Cuiabá</p>
-      <div class="video-hero__actions">
-        <a href="https://wa.me/556692656129" target="_blank" class="btn btn-primary">📲 Contratar</a>
-        <a href="#musicas" class="btn btn-secondary">🎵 Ouvir músicas</a>
+    <div class="video-hero__content" id="heroContent">
+      <div class="video-hero__eyebrow fade-up" style="--d: .8s"><span class="live-dot"></span> Artista Oficial · Ritmo De Cuiabá</div>
+      <h2 class="video-hero__title" id="heroTitle" data-text="KAELZINHO">KAEL<span class="g">ZINHO</span></h2>
+      <p class="video-hero__sub fade-up" style="--d: 1.5s">MC · 01 de Cuiabá · <span class="typed" id="typed"></span></p>
+      <div class="video-hero__actions fade-up" style="--d: 1.7s">
+        <a href="https://wa.me/556692656129" target="_blank" rel="noopener" class="btn btn-primary magnetic">📲 Contratar show</a>
+        <a href="#destaque" class="btn btn-secondary magnetic">▶ Ouvir lançamento</a>
       </div>
     </div>
 
-    <div class="video-hero__scroll" onclick="document.getElementById('sobre-hero').scrollIntoView({behavior:'smooth'})">
+    <div class="hero-eq" id="heroEq"></div>
+
+    <a class="video-hero__scroll fade-in" href="#retrospectiva" aria-label="Rolar para baixo">
       <span>Scroll</span>
       <div class="scroll-mouse"></div>
-    </div>
+    </a>
   </section>
 
+  <!-- FITAS -->
+  <div class="tapes" aria-hidden="true">
+    <div class="tape tape--b"><div class="tape__track" data-text="FUNK DE MT · 01 DE CUIABÁ · BAILE · GRAVE PESADO · "></div></div>
+    <div class="tape tape--a"><div class="tape__track" data-text="RITMO DE CUIABÁ · MC KAELZINHO 01 · 58,9 MIL STREAMS · 74 PAÍSES · "></div></div>
+  </div>
+
   <main>
- 
-    <!-- HERO -->
-    <section class="hero section" id="sobre-hero">
-      <div class="container hero-grid">
-        <div class="hero-text reveal">
-          <span class="eyebrow">🔥 Levando o "Ritmo De Cuiabá" para o mundo!</span>
-          <h2>KAEL<span>ZINHO</span></h2>
- 
-          <p class="hero-subtitle">
-            O som do funk direto de Cuiabá, com identidade, presença e visual pesado.
-            Estilo próprio, energia de palco e presença marcante.
-          </p>
- 
-          <div class="ritmo-tag">
-            <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#00ff6a" stroke-width="2"/><path d="M9 12l2 2 4-4" stroke="#00ff6a" stroke-width="2" stroke-linecap="round"/></svg>
-            Artista Oficial · Ritmo De Cuiabá
-          </div>
- 
-          <div class="hero-actions">
-            <a href="https://wa.me/556692656129" target="_blank" class="btn btn-primary">📲 Contratar</a>
-            <a href="#musicas" class="btn btn-secondary">🎵 Ouvir músicas</a>
+
+    <!-- RETROSPECTIVA 2026 -->
+    <section class="section wrapped" id="retrospectiva">
+      <div class="container wrapped-grid">
+        <div class="reveal zoom">
+          <div class="disc-wrap">
+            <div class="disc-ring"></div>
+            <div class="disc-ring sharp"></div>
+            <div class="disc-photo"><img src="img/web/ewfewef787.jpg" alt="MC Kaelzinho 01" loading="lazy"></div>
+            <div class="wrapped-year">2026</div>
           </div>
         </div>
- 
-        <div class="hero-visual reveal">
-          <div class="poster">
-            <img src="img/fotokaelzinho.jpg" alt="MC Kaelzinho">
+
+        <div>
+          <span class="tag reveal">Retrospectiva Spotify</span>
+          <h3 class="big-title split">O ano que o <span class="hl">Ritmo</span> rodou o mundo</h3>
+          <p class="wrapped-name reveal">mc kaelzinho 01</p>
+          <div class="stats">
+            <div class="stat reveal" style="--d:.05s; --fill:.39"><div class="num"><span data-count="22.9" data-dec="1">0</span><small> mil</small></div><div class="lbl">ouvintes</div></div>
+            <div class="stat reveal" style="--d:.15s; --fill:1"><div class="num"><span data-count="58.9" data-dec="1">0</span><small> mil</small></div><div class="lbl">streams</div></div>
+            <div class="stat reveal" style="--d:.25s; --fill:.6"><div class="num"><span data-count="2.3" data-dec="1">0</span><small> mil</small></div><div class="lbl">horas ouvidas</div></div>
+            <div class="stat reveal" style="--d:.35s; --fill:.74"><div class="num"><span data-count="74" data-dec="0">0</span></div><div class="lbl">países</div></div>
           </div>
-          <div class="bubble">
-            <span>🔥 Destaque</span>
-            <strong>+ de 3500 ouvintes mensais no Spotify</strong>
-          </div>
+          <p class="wrapped-note reveal">De Cuiabá pra 74 países. Obrigado a cada ouvinte que deu o play. 💚</p>
         </div>
       </div>
     </section>
- 
-    <hr class="divider">
- 
-    <!-- RITMO CUIABÁ SECTION -->
-    <section class="ritmo-section section" id="ritmo">
-      <div class="container">
-        <div class="ritmo-grid">
- 
-          <div class="ritmo-content reveal">
-            <div class="badge">
-              <svg width="12" height="12" fill="#00ff6a" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              Novo Contrato Oficial
-            </div>
- 
-            <h3>MC KAELZINHO<br>NA <span>RITMO DE CUIABÁ</span></h3>
- 
-            <p>
-              MC Kaelzinho acaba de assinar com a <strong style="color:#fff">Ritmo De Cuiabá</strong>, uma das maiores plataformas de funk do Centro-Oeste. Uma parceria que une talento, estrutura e alcance para levar o "Ritmo De Cuiabá" ainda mais longe.
-            </p>
- 
-            <div class="ritmo-features">
-              <div class="ritmo-feature">Divulgação em toda rede Ritmo De Cuiabá</div>
-              <div class="ritmo-feature">Releases e lançamentos com suporte profissional</div>
-              <div class="ritmo-feature">Agenda de shows ampliada em MT e região</div>
-              <div class="ritmo-feature">Produção audiovisual de alta qualidade</div>
-            </div>
- 
-            <a href="https://wa.me/556692656129" target="_blank" class="btn btn-primary">
-              📲 Reserve Sua Data
+
+    <!-- DESTAQUE: MEU PANGARÉ AUTOMOTIVO -->
+    <section class="section feature" id="destaque">
+      <div class="container feature-grid">
+        <div class="record-col">
+          <div class="record reveal from-left" id="record">
+            <div class="record__vinyl"></div>
+            <div class="record__sleeve"><img src="img/web/pangare-automotivo.jpg" alt="Capa Meu Pangaré Automotivo" loading="lazy"></div>
+          </div>
+        </div>
+
+        <div>
+          <span class="kicker reveal">🔥 Faixa mais tocada de 2026</span>
+          <h3 class="split">Meu <em>Pangaré</em> Automotivo</h3>
+          <p class="credits reveal">
+            <b>DJ Chaverinho</b>, <b>MC Kaelzinho 01</b>, <b>MC Lone</b> &amp; <b>DJ Igor Fell</b>
+          </p>
+          <div class="rows">
+            <div class="row reveal" style="--d:.05s"><span class="num"><span data-count="33.3" data-dec="1">0</span> mil</span><span class="lbl">streams</span></div>
+            <div class="row reveal" style="--d:.15s"><span class="num"><span data-count="10.8" data-dec="1">0</span> mil</span><span class="lbl">ouvintes</span></div>
+            <div class="row reveal" style="--d:.25s"><span class="num"><span data-count="56" data-dec="0">0</span></span><span class="lbl">países</span></div>
+          </div>
+          <div class="hero-actions reveal">
+            <a href="https://open.spotify.com/artist/4MEVe114KYMYa5SiMjOcB1" target="_blank" rel="noopener" class="btn btn-primary magnetic">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-1.02-.12-1.14-.6-.12-.48.12-1.02.6-1.14C9.6 9.9 15 10.56 18.72 12.84c.36.18.54.78.24 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.3z"/></svg>
+              Ouvir no Spotify
             </a>
           </div>
- 
-          <div class="ritmo-visual reveal">
-            <div class="ritmo-poster-wrap">
-              <img src="img/NOVO_ARTISTA_KAEL_1.jpg.jpeg" alt="Novo Artista - MC Kaelzinho na Ritmo De Cuiabá">
-            </div>
-            <div class="ritmo-logo-overlay">
-              <img src="img/ritmo-cuiaba-logo.png" alt="Ritmo Cuiabá" onerror="this.style.display='none'">
-              <span>Artista Oficial 2025</span>
-            </div>
-          </div>
- 
         </div>
       </div>
     </section>
- 
-    <hr class="divider">
- 
-    <!-- MÚSICAS -->
-    <section class="section" id="musicas">
-      <div class="container">
-        <div class="section-title reveal">
-          <span class="tag">Lançamentos</span>
-          <h3>Músicas</h3>
-          <p>Faixas autorais com identidade e peso do funk de Cuiabá</p>
-        </div>
- 
-        <div class="music-grid">
-          <div class="card reveal">
-            <img src="img/pangare.capa.jpg" alt="Sente A Fúria" class="card-img">
-            <h4>Sente A Fúria</h4>
-            <p>Hit com grave pesado e refrão marcante.</p>
-          </div>
-          <div class="card reveal">
-            <img src="img/image.png" alt="Besta Pra Mulher" class="card-img">
-            <h4>Besta Pra Mulher</h4>
-            <p>O verdadeiro mão de ouro.</p>
-          </div>
-          <div class="card reveal">
-            <img src="img/ChatGPT Image 2 de abr. de 2026, 17_04_51.png" alt="Bipolaridade é Foda" class="card-img">
-            <h4>Bipolaridade é Foda</h4>
-            <p>Faixa com identidade e no "Ritmo De Cuiabá".</p>
-          </div>
-        </div>
-      </div>
-    </section>
- 
-    <hr class="divider">
- 
-    <!-- SOBRE -->
+
+    <!-- SOBRE (hero 2) -->
     <section class="section" id="sobre">
       <div class="container">
-        <div class="section-title reveal">
-          <span class="tag">Sobre</span>
-          <h3>Quem é Kaelzinho</h3>
-          <p>MC de Cuiabá com estilo marcante, visual moderno e presença de palco.</p>
+        <div class="hero-grid">
+          <div class="hero-text">
+            <span class="eyebrow reveal">🔥 Levando o "Ritmo De Cuiabá" para o mundo</span>
+            <h3 class="big-title split">Quem é <span class="hl">Kaelzinho</span></h3>
+            <p class="lead reveal">
+              O som do funk direto de Cuiabá, com identidade, presença e visual pesado.
+              Estilo próprio, energia de palco e presença marcante.
+            </p>
+            <div class="ritmo-tag reveal">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#00ff6a" stroke-width="2"/><path d="M9 12l2 2 4-4" stroke="#00ff6a" stroke-width="2" stroke-linecap="round"/></svg>
+              Artista Oficial · Ritmo De Cuiabá
+            </div>
+            <div class="hero-actions reveal">
+              <a href="https://wa.me/556692656129" target="_blank" rel="noopener" class="btn btn-primary magnetic">📲 Contratar</a>
+              <a href="#musicas" class="btn btn-secondary magnetic">🎵 Ouvir músicas</a>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal from-right">
+            <div class="poster tilt" data-tilt="8">
+              <img src="img/fotokaelzinho.jpg" alt="MC Kaelzinho" loading="lazy">
+            </div>
+            <div class="bubble">
+              <span>🔥 Spotify 2026</span>
+              <strong>22,9 mil ouvintes em 74 países</strong>
+            </div>
+            <div class="bubble b2">
+              <span>🏆 Destaque</span>
+              <strong>58,9 mil streams no ano</strong>
+            </div>
+          </div>
         </div>
- 
+
         <div class="info-grid">
-          <div class="card reveal">
-            <h4>🏙️ Origem</h4>
+          <div class="card reveal" style="--d:0s">
+            <div class="ico">🏙️</div>
+            <h4>Origem</h4>
             <p>Representando Cuiabá — MT com personalidade e identidade própria no funk nacional.</p>
           </div>
-          <div class="card reveal">
-            <h4>🎤 Estilo</h4>
+          <div class="card reveal" style="--d:.12s">
+            <div class="ico">🎤</div>
+            <h4>Estilo</h4>
             <p>Funk com estética, baile, rua e presença digital forte. Visual pesado, som de impacto.</p>
           </div>
-          <div class="card reveal">
-            <h4>🚀 Objetivo</h4>
+          <div class="card reveal" style="--d:.24s">
+            <div class="ico">🚀</div>
+            <h4>Objetivo</h4>
             <p>Fortalecer a carreira, divulgar lançamentos e fechar mais shows pelo Brasil.</p>
           </div>
         </div>
       </div>
     </section>
- 
-    <hr class="divider">
- 
-    <!-- AGENDA -->
-    <section class="section" id="agenda">
-      <div class="container">
-        <div class="section-title reveal">
-          <span class="tag">Agenda</span>
-          <h3>Próximos Eventos</h3>
-        </div>
- 
-        <div class="info-grid">
-          <div class="card agenda-card reveal">
-            <div class="agenda-date">📅 16/05/2025</div>
-            <h4>Setembro</h4>
-            <p>NOVA OLÍMPIA - MT</p>
+
+    <!-- RITMO CUIABÁ -->
+    <section class="ritmo-section section" id="ritmo">
+      <div class="container ritmo-grid">
+        <div class="ritmo-content">
+          <div class="badge reveal">
+            <svg width="12" height="12" fill="#00ff6a" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Contrato Oficial
           </div>
-          <div class="card reveal">
-            <div class="agenda-date">📅 A confirmar</div>
-            <h4>Julho</h4>
-            <p>ANIVERSÁRIO/FESTA PRIVADO</p>
+          <h3 class="big-title split">MC Kaelzinho na <span class="hl">Ritmo De Cuiabá</span></h3>
+          <p class="reveal">
+            MC Kaelzinho é artista oficial da <strong style="color:#fff">Ritmo De Cuiabá</strong>, uma das maiores plataformas de funk do Centro-Oeste. Uma parceria que une talento, estrutura e alcance para levar o "Ritmo De Cuiabá" ainda mais longe.
+          </p>
+          <div class="ritmo-features" id="features">
+            <div class="ritmo-feature" style="--i:0">Divulgação em toda rede Ritmo De Cuiabá</div>
+            <div class="ritmo-feature" style="--i:1">Releases e lançamentos com suporte profissional</div>
+            <div class="ritmo-feature" style="--i:2">Agenda de shows ampliada em MT e região</div>
+            <div class="ritmo-feature" style="--i:3">Produção audiovisual de alta qualidade</div>
           </div>
-          <div class="card reveal">
-            <div class="agenda-date">📅 A confirmar</div>
-            <h4>Disponível</h4>
-            <p>Entre em contato para eventos e apresentações em todo o Brasil.</p>
-          </div>
+          <div class="reveal"><a href="https://wa.me/556692656129" target="_blank" rel="noopener" class="btn btn-primary magnetic">📲 Reserve sua data</a></div>
         </div>
-      </div>
-    </section>
- 
-    <hr class="divider">
- 
-    <!-- SPOTIFY -->
-    <section class="section" id="spotify">
-      <div class="container">
-        <div class="section-title reveal">
-          <span class="tag">Ouça Agora</span>
-          <h3>Spotify</h3>
-          <p>Escute os lançamentos diretamente no Spotify.</p>
-        </div>
- 
-        <div class="spotify-box reveal">
-          <iframe
-            style="border-radius: 12px;"
-            src="https://open.spotify.com/embed/artist/4MEVe114KYMYa5SiMjOcB1"
-            width="100%"
-            height="352"
-            frameborder="0"
-            allowfullscreen=""
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy">
-          </iframe>
-          <div style="margin-top: 16px; text-align: center; padding-bottom: 8px;">
-            <a href="https://open.spotify.com/artist/4MEVe114KYMYa5SiMjOcB1" target="_blank" class="btn btn-primary">
-              Abrir no Spotify
-            </a>
+
+        <div class="ritmo-visual">
+          <div class="stack" id="stack">
+            <img src="img/CONTRATE_MC_KAELZINHO_1.jpg.jpeg" alt="Contrate MC Kaelzinho" loading="lazy">
+            <img src="img/web/ewfewef787.jpg" alt="MC Kaelzinho" loading="lazy">
+            <img src="img/NOVO_ARTISTA_KAEL_1.jpg.jpeg" alt="Novo Artista — MC Kaelzinho na Ritmo De Cuiabá" loading="lazy">
           </div>
         </div>
       </div>
     </section>
- 
-    <hr class="divider">
- 
-    <!-- CONTATO -->
-    <section class="section" id="contato">
+
+    <!-- MÚSICAS -->
+    <section class="section" id="musicas">
       <div class="container">
-        <div class="section-title reveal">
-          <span class="tag">Contato</span>
-          <h3>Fale com a Equipe</h3>
-          <p>Para shows, parcerias e divulgação, entre em contato.</p>
+        <div class="section-title">
+          <span class="tag reveal">Lançamentos</span>
+          <h3 class="split">Músicas</h3>
+          <p class="reveal">Faixas com a identidade e o peso do funk de Cuiabá 💿</p>
         </div>
- 
-        <div class="contact-grid">
-          <div class="card reveal">
-            <h4>📱 WhatsApp — Artista</h4>
-            <p>Contato direto com o MC Kaelzinho para shows e eventos.</p>
-            <a href="https://wa.me/5565933009661" target="_blank" class="btn-contact whatsapp">
-              Falar com Kaelzinho
-            </a>
-          </div>
- 
-          <div class="card reveal">
-            <h4>📱 WhatsApp — Equipe</h4>
-            <p>Fale com a equipe Ritmo De Cuiabá para reservas e produção.</p>
-            <a href="https://wa.me/556692656129" target="_blank" class="btn-contact whatsapp">
-              Falar com a Equipe
-            </a>
-          </div>
- 
-          <div class="card reveal">
-            <h4>📸 Instagram</h4>
-            <p>Acompanhe novidades e lançamentos nas redes sociais.</p>
-            <a href="https://www.instagram.com/mckaelzinho" target="_blank" class="btn-contact instagram">
-              Ver Instagram
-            </a>
-          </div>
-        </div>
- 
-        <div style="text-align:center; margin-top: 24px;" class="reveal">
-          <a href="mailto:mckaelzinho01decuiaba@gmail.com" class="btn btn-secondary">
-            ✉️ mckaelzinho01decuiaba@gmail.com
+
+        <div class="music-grid">
+          <a class="card track reveal" style="--d:0s" href="https://open.spotify.com/artist/4MEVe114KYMYa5SiMjOcB1" target="_blank" rel="noopener">
+            <div class="media tilt" data-tilt="14"><div class="disc"></div><img src="img/web/pangare-automotivo.jpg" alt="Meu Pangaré Automotivo" class="cover" loading="lazy"><span class="play">▶</span></div>
+            <span class="new">NOVO</span>
+            <div class="meta"><h4>Meu Pangaré Automotivo</h4><span class="mini-eq"><i></i><i></i><i></i></span></div>
+            <p>Com DJ Chaverinho, MC Lone e DJ Igor Fell.</p>
+          </a>
+          <a class="card track reveal" style="--d:.1s" href="https://open.spotify.com/artist/4MEVe114KYMYa5SiMjOcB1" target="_blank" rel="noopener">
+            <div class="media tilt" data-tilt="14"><div class="disc"></div><img src="img/pangare.capa.jpg" alt="Sente A Fúria" class="cover" loading="lazy"><span class="play">▶</span></div>
+            <div class="meta"><h4>Sente A Fúria</h4><span class="mini-eq"><i></i><i></i><i></i></span></div>
+            <p>Hit com grave pesado e refrão marcante.</p>
+          </a>
+          <a class="card track reveal" style="--d:.2s" href="https://open.spotify.com/artist/4MEVe114KYMYa5SiMjOcB1" target="_blank" rel="noopener">
+            <div class="media tilt" data-tilt="14"><div class="disc"></div><img src="img/image.png" alt="Besta Pra Mulher" class="cover" loading="lazy"><span class="play">▶</span></div>
+            <div class="meta"><h4>Besta Pra Mulher</h4><span class="mini-eq"><i></i><i></i><i></i></span></div>
+            <p>O verdadeiro mão de ouro.</p>
+          </a>
+          <a class="card track reveal" style="--d:.3s" href="https://open.spotify.com/artist/4MEVe114KYMYa5SiMjOcB1" target="_blank" rel="noopener">
+            <div class="media tilt" data-tilt="14"><div class="disc"></div><img src="img/ChatGPT Image 2 de abr. de 2026, 17_04_51.png" alt="Bipolaridade é Foda" class="cover" loading="lazy" style="object-position: top"><span class="play">▶</span></div>
+            <div class="meta"><h4>Bipolaridade é Foda</h4><span class="mini-eq"><i></i><i></i><i></i></span></div>
+            <p>Faixa com identidade e no "Ritmo De Cuiabá".</p>
           </a>
         </div>
       </div>
     </section>
- 
+
+    <!-- GALERIA HORIZONTAL -->
+    <section class="gallery" id="galeria">
+      <div class="gallery__sticky">
+        <div class="container gallery__head">
+          <div>
+            <span class="tag reveal">Ensaio</span>
+            <h3 class="big-title split">Visual <span class="hl">pesado</span></h3>
+          </div>
+          <div class="gallery__count"><b id="galNum">01</b> / <span id="galTotal">09</span></div>
+        </div>
+        <div class="gallery__track" id="galTrack">
+          <figure class="shot"><img src="img/web/_dsc2073.jpg" alt="MC Kaelzinho — ensaio" loading="lazy"><figcaption><b>01</b> · CUIABÁ</figcaption></figure>
+          <figure class="shot"><img src="img/web/_dsc2078.jpg" alt="MC Kaelzinho — ensaio" loading="lazy"><figcaption><b>02</b> · KAELZINHO</figcaption></figure>
+          <figure class="shot"><img src="img/web/_dsc2152.jpg" alt="MC Kaelzinho — ensaio" loading="lazy"><figcaption><b>03</b> · 777</figcaption></figure>
+          <figure class="shot"><img src="img/web/_dsc2084.jpg" alt="MC Kaelzinho — ensaio" loading="lazy"><figcaption><b>04</b> · RITMO</figcaption></figure>
+          <figure class="shot"><img src="img/web/_dsc2157.jpg" alt="MC Kaelzinho — ensaio" loading="lazy"><figcaption><b>05</b> · BAILE</figcaption></figure>
+          <figure class="shot"><img src="img/web/_dsc2086.jpg" alt="MC Kaelzinho — ensaio" loading="lazy"><figcaption><b>06</b> · MT</figcaption></figure>
+          <figure class="shot"><img src="img/web/_dsc2160.jpg" alt="MC Kaelzinho — ensaio" loading="lazy"><figcaption><b>07</b> · GRAVE</figcaption></figure>
+          <figure class="shot"><img src="img/web/_dsc2097.jpg" alt="MC Kaelzinho — ensaio" loading="lazy"><figcaption><b>08</b> · FUNK</figcaption></figure>
+          <figure class="shot"><img src="img/web/ewfewef787.jpg" alt="MC Kaelzinho" loading="lazy"><figcaption><b>09</b> · RITMO DE CUIABÁ</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENDA -->
+    <section class="section" id="agenda">
+      <div class="container">
+        <div class="section-title">
+          <span class="tag reveal">Agenda</span>
+          <h3 class="split">Próximos <span class="hl">eventos</span></h3>
+        </div>
+        <div class="agenda-list">
+          <a class="card event reveal from-left" style="--d:0s" href="https://wa.me/556692656129" target="_blank" rel="noopener">
+            <div class="date">16/05<small>2025</small></div>
+            <div><h4>Nova Olímpia — MT</h4><p>Show</p></div>
+            <span class="go">→</span>
+          </a>
+          <a class="card event reveal from-left" style="--d:.1s" href="https://wa.me/556692656129" target="_blank" rel="noopener">
+            <div class="date">Julho<small>A CONFIRMAR</small></div>
+            <div><h4>Aniversário / Festa privada</h4><p>Evento fechado</p></div>
+            <span class="go">→</span>
+          </a>
+          <a class="card event open reveal from-left" style="--d:.2s" href="https://wa.me/556692656129" target="_blank" rel="noopener">
+            <div class="date">Sua data<small>DISPONÍVEL</small></div>
+            <div><h4>Leve o Kaelzinho pro seu evento</h4><p>Shows e apresentações em todo o Brasil.</p></div>
+            <span class="go">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPOTIFY -->
+    <section class="section" id="spotify">
+      <div class="container">
+        <div class="section-title">
+          <span class="tag reveal">Ouça agora</span>
+          <h3 class="split">Dá o <span class="hl">play</span></h3>
+          <p class="reveal">Escute todos os lançamentos direto no Spotify.</p>
+        </div>
+        <div class="spotify-box reveal zoom">
+          <iframe src="https://open.spotify.com/embed/artist/4MEVe114KYMYa5SiMjOcB1" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="MC Kaelzinho no Spotify"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="section contact" id="contato">
+      <canvas id="wave"></canvas>
+      <div class="container">
+        <div class="contact-hero">
+          <span class="tag reveal">Shows · Parcerias · Divulgação</span><br>
+          <a href="https://wa.me/556692656129" target="_blank" rel="noopener" class="contratar reveal zoom" data-text="CONTRATE">CONTRATE</a>
+          <p class="reveal" style="color:var(--muted); margin-top: 10px;">Fale com a equipe e garanta sua data.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card reveal" style="--d:0s">
+            <div class="ico">📱</div>
+            <h4>WhatsApp — Artista</h4>
+            <p>Contato direto com o MC Kaelzinho para shows e eventos.</p>
+            <a href="https://wa.me/5565933009661" target="_blank" rel="noopener" class="btn-contact whatsapp">Falar com Kaelzinho</a>
+          </div>
+          <div class="card reveal" style="--d:.12s">
+            <div class="ico">🎧</div>
+            <h4>WhatsApp — Equipe</h4>
+            <p>Fale com a equipe Ritmo De Cuiabá para reservas e produção.</p>
+            <a href="https://wa.me/556692656129" target="_blank" rel="noopener" class="btn-contact whatsapp">Falar com a equipe</a>
+          </div>
+          <div class="card reveal" style="--d:.24s">
+            <div class="ico">📸</div>
+            <h4>Instagram</h4>
+            <p>Acompanhe novidades e lançamentos nas redes sociais.</p>
+            <a href="https://www.instagram.com/mckaelzinho" target="_blank" rel="noopener" class="btn-contact instagram">Ver Instagram</a>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top: 30px;" class="reveal">
+          <a href="mailto:mckaelzinho01decuiaba@gmail.com" class="btn btn-secondary magnetic">✉️ mckaelzinho01decuiaba@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
   </main>
- 
+
   <footer>
     <div class="container">
-      <p>© 2025 <strong>MC Kaelzinho</strong> · Artista Oficial <strong>Ritmo De Cuiabá</strong> · 01 de Cuiabá · MT</p>
+      <img src="img/web/logo-branco.png" alt="" class="footer-logo" loading="lazy">
+      <div class="footer-row">
+        <p>© 2026 <strong>MC Kaelzinho</strong> · Artista Oficial <strong>Ritmo De Cuiabá</strong> · 01 de Cuiabá · MT</p>
+        <div class="socials">
+          <a href="https://open.spotify.com/artist/4MEVe114KYMYa5SiMjOcB1" target="_blank" rel="noopener" aria-label="Spotify"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-1.02-.12-1.14-.6-.12-.48.12-1.02.6-1.14C9.6 9.9 15 10.56 18.72 12.84c.36.18.54.78.24 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.3z"/></svg></a>
+          <a href="https://www.instagram.com/mckaelzinho" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://wa.me/556692656129" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 01-4.8-1.32l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 01-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.38 9.38 0 016.68 2.77 9.38 9.38 0 012.76 6.68c0 5.21-4.24 9.44-9.45 9.44zM20.08 3.9A11.27 11.27 0 0012.05.58C5.8.58.7 5.67.7 11.93c0 2 .52 3.95 1.52 5.67L.6 23.42l5.96-1.56a11.3 11.3 0 005.48 1.4h.01c6.26 0 11.35-5.1 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02z"/></svg></a>
+        </div>
+      </div>
     </div>
   </footer>
- 
-  <script>
-    document.body.classList.remove("no-js");
-    document.body.classList.add("js");
- 
-    const menuBtn = document.getElementById("menuBtn");
-    const menu = document.getElementById("menu");
- 
-    menuBtn.addEventListener("click", () => menu.classList.toggle("open"));
-    document.querySelectorAll(".menu a").forEach(link => {
-      link.addEventListener("click", () => menu.classList.remove("open"));
-    });
- 
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add("show");
-      });
-    }, { threshold: 0.12 });
- 
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-    // Parallax sutil no vídeo hero ao scroll
-    const videoBg = document.querySelector('.video-hero__bg video');
-    if (videoBg) {
-      window.addEventListener('scroll', () => {
-        const scrollY = window.scrollY;
-        const heroH = document.querySelector('.video-hero').offsetHeight;
-        if (scrollY < heroH) {
-          const progress = scrollY / heroH;
-          videoBg.style.transform = `scale(1.05) translateY(${progress * 8}%)`;
-          document.querySelector('.video-hero__content').style.transform = `translateY(${scrollY * 0.25}px)`;
-          document.querySelector('.video-hero__content').style.opacity = 1 - progress * 1.4;
-        }
-      }, { passive: true });
+  <a href="https://wa.me/556692656129" target="_blank" rel="noopener" class="fab" id="fab" aria-label="Contratar pelo WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 01-4.8-1.32l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 01-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.38 9.38 0 016.68 2.77 9.38 9.38 0 012.76 6.68c0 5.21-4.24 9.44-9.45 9.44zM20.08 3.9A11.27 11.27 0 0012.05.58C5.8.58.7 5.67.7 11.93c0 2 .52 3.95 1.52 5.67L.6 23.42l5.96-1.56a11.3 11.3 0 005.48 1.4h.01c6.26 0 11.35-5.1 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02z"/></svg>
+  </a>
+
+  <script>
+  (() => {
+    const $ = (s, c = document) => c.querySelector(s);
+    const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    document.documentElement.classList.add('js');
+    document.body.classList.add('js');
+
+    /* ── PRELOADER ── */
+    const leq = $('#loaderEq');
+    for (let i = 0; i < 14; i++) {
+      const b = document.createElement('i');
+      b.style.animationDelay = (-Math.random()).toFixed(2) + 's';
+      b.style.animationDuration = (.35 + Math.random() * .4).toFixed(2) + 's';
+      leq.appendChild(b);
     }
+    const pct = $('#loaderPct');
+    let p = 0, done = false;
+    const start = performance.now();
+    const tick = () => {
+      const target = done ? 100 : Math.min(90, (performance.now() - start) / 18);
+      p += (target - p) * .12;
+      pct.textContent = Math.round(p);
+      if (done && p > 99) { pct.textContent = 100; finish(); return; }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    const finish = () => {
+      document.body.classList.add('loaded');
+      document.body.classList.remove('loading');
+      setTimeout(glitch, 2200);
+    };
+    window.addEventListener('load', () => setTimeout(() => { done = true; }, Math.max(0, 900 - (performance.now() - start))));
+    setTimeout(() => { done = true; }, 2800);
+
+    /* ── TÍTULO: letras + glitch ── */
+    const title = $('#heroTitle');
+    let idx = 0;
+    const splitChars = (node) => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          [...n.textContent].forEach(c => {
+            const s = document.createElement('span');
+            s.className = 'ch'; s.textContent = c; s.style.setProperty('--i', idx++);
+            frag.appendChild(s);
+          });
+          n.replaceWith(frag);
+        } else splitChars(n);
+      });
+    };
+    splitChars(title);
+    function glitch() {
+      if (reduce) return;
+      title.classList.remove('glitching'); void title.offsetWidth; title.classList.add('glitching');
+      setTimeout(glitch, 2500 + Math.random() * 3500);
+    }
+
+    /* ── typing ── */
+    const words = ['Funk de Cuiabá', 'Artista Ritmo De Cuiabá', '22,9 mil ouvintes', '74 países', 'Meu Pangaré Automotivo'];
+    const typed = $('#typed');
+    let w = 0, c = 0, del = false;
+    const type = () => {
+      const word = words[w];
+      typed.textContent = word.slice(0, c);
+      if (!del && c < word.length) c++;
+      else if (!del) { del = true; return setTimeout(type, 1600); }
+      else if (c > 0) c--;
+      else { del = false; w = (w + 1) % words.length; }
+      setTimeout(type, del ? 35 : 75);
+    };
+    setTimeout(type, 1800);
+
+    /* ── equalizer do hero ── */
+    const heq = $('#heroEq');
+    const nBars = innerWidth < 700 ? 32 : 64;
+    for (let i = 0; i < nBars; i++) {
+      const b = document.createElement('i');
+      const center = 1 - Math.abs(i / nBars - .5) * 1.4;
+      b.style.setProperty('--s', (.3 + Math.random() * .5).toFixed(2) + 's');
+      b.style.setProperty('--dl', (-Math.random()).toFixed(2) + 's');
+      b.style.setProperty('--lo', (5 + Math.random() * 10).toFixed(0) + '%');
+      b.style.setProperty('--hi', (35 + center * 60 * Math.random() + 10).toFixed(0) + '%');
+      heq.appendChild(b);
+    }
+
+    /* ── fitas ── */
+    $$('.tape__track').forEach(t => {
+      const txt = t.dataset.text.split(' · ').filter(Boolean);
+      const html = txt.map(x => `<span>${x.trim()}</span>`).join('');
+      t.innerHTML = html.repeat(4) + html.repeat(4);
+    });
+
+    /* ── títulos split por palavra ── */
+    $$('.split').forEach(el => {
+      let i = 0;
+      const walk = (node) => {
+        [...node.childNodes].forEach(n => {
+          if (n.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach(part => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+              const w = document.createElement('span'); w.className = 'w';
+              const inner = document.createElement('span'); inner.textContent = part; inner.style.setProperty('--i', i++);
+              w.appendChild(inner); frag.appendChild(w);
+            });
+            n.replaceWith(frag);
+          } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+        });
+      };
+      walk(el);
+    });
+
+    /* ── contadores ── */
+    const fmt = (v, d) => v.toFixed(d).replace('.', ',');
+    const countUp = (el) => {
+      const to = parseFloat(el.dataset.count), d = +el.dataset.dec || 0;
+      if (reduce) { el.textContent = fmt(to, d); return; }
+      const t0 = performance.now(), dur = 1800;
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+        el.textContent = fmt(to * e, d);
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    /* ── observer de reveal ── */
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('show');
+        if (e.target.classList.contains('split')) setTimeout(() => e.target.classList.add('done'), 1600);
+        $$('[data-count]', e.target).forEach(countUp);
+        io.unobserve(e.target);
+      });
+    }, { threshold: .18, rootMargin: '0px 0px -40px 0px' });
+    $$('.reveal, .split, #features, #stack').forEach(el => io.observe(el));
+
+    /* ── header / progresso / parallax ── */
+    const header = $('#header'), prog = $('#progress'), fab = $('#fab');
+    const hero = $('.video-hero'), heroContent = $('#heroContent'), video = $('.video-hero__bg video');
+    const links = $$('.menu a[href^="#"]');
+    const sections = links.map(a => $(a.getAttribute('href'))).filter(Boolean);
+    let lastY = 0;
+    const onScroll = () => {
+      const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+      prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+      header.classList.toggle('scrolled', y > 40);
+      header.classList.toggle('hide', y > lastY && y > 600 && !$('#menu').classList.contains('open'));
+      fab.classList.toggle('on', y > innerHeight * .8);
+      lastY = y;
+      const hh = hero.offsetHeight;
+      if (y < hh && !reduce) {
+        const k = y / hh;
+        video.style.transform = `scale(${1.08 + k * .15}) translateY(${k * 10}%)`;
+        heroContent.style.transform = `translateY(${y * .35}px) scale(${1 - k * .15})`;
+        heroContent.style.opacity = Math.max(0, 1 - k * 1.5);
+      }
+      let cur = null;
+      sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = links[i]; });
+      links.forEach(a => a.classList.toggle('active', a === cur));
+      gallery();
+    };
+
+    /* ── galeria horizontal ── */
+    const gal = $('#galeria'), track = $('#galTrack'), shots = $$('.shot', track);
+    const galNum = $('#galNum');
+    $('#galTotal').textContent = String(shots.length).padStart(2, '0');
+    let lastShot = -1;
+    const galSize = () => {
+      gal.style.height = (track.scrollWidth - innerWidth + $('.gallery__sticky').offsetHeight) + 'px';
+    };
+    function gallery() {
+      const r = gal.getBoundingClientRect();
+      const max = Math.max(1, gal.offsetHeight - $('.gallery__sticky').offsetHeight);
+      const k = Math.min(1, Math.max(0, -r.top / max));
+      const dist = track.scrollWidth - innerWidth;
+      track.style.transform = `translateX(${-k * dist}px)`;
+      const n = Math.min(shots.length - 1, Math.round(k * (shots.length - 1)));
+      galNum.textContent = String(n + 1).padStart(2, '0');
+      if (n !== lastShot && r.top < innerHeight && r.bottom > 0) {
+        if (lastShot !== -1 && !reduce) { shots[n].classList.remove('flash'); void shots[n].offsetWidth; shots[n].classList.add('flash'); }
+        lastShot = n;
+      }
+    }
+    galSize();
+    addEventListener('resize', () => { galSize(); onScroll(); });
+    addEventListener('load', galSize);
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ── menu mobile ── */
+    const menuBtn = $('#menuBtn'), menu = $('#menu');
+    menuBtn.addEventListener('click', () => {
+      const o = menu.classList.toggle('open');
+      menuBtn.classList.toggle('open', o);
+      menuBtn.setAttribute('aria-expanded', o);
+    });
+    $$('a', menu).forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); menuBtn.classList.remove('open'); }));
+
+    /* ── interações de mouse (desktop) ── */
+    if (fine && !reduce) {
+      // botões magnéticos
+      $$('.magnetic').forEach(b => {
+        b.addEventListener('mousemove', e => {
+          const r = b.getBoundingClientRect();
+          b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .3}px, ${(e.clientY - r.top - r.height / 2) * .4}px)`;
+        });
+        b.addEventListener('mouseleave', () => { b.style.transition = 'transform .5s cubic-bezier(.2,1.6,.4,1)'; b.style.transform = ''; setTimeout(() => b.style.transition = '', 500); });
+      });
+
+      // spotlight nos cards
+      $$('.card').forEach(c => c.addEventListener('mousemove', e => {
+        const r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }));
+
+      // tilt 3D
+      const tiltEls = $$('.tilt');
+      tiltEls.forEach(t => {
+        const max = +t.dataset.tilt || 10;
+        t.addEventListener('mousemove', e => {
+          const r = t.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          t.style.transform = `perspective(900px) rotateY(${(x - .5) * max}deg) rotateX(${(.5 - y) * max}deg)`;
+          t.style.setProperty('--mx', x * 100 + '%'); t.style.setProperty('--my', y * 100 + '%');
+        });
+        t.addEventListener('mouseleave', () => { t.style.transform = ''; });
+      });
+    }
+
+    /* ── onda sonora no contato ── */
+    const cv = $('#wave');
+    if (cv && !reduce) {
+      const ctx = cv.getContext('2d');
+      let W, H, visible = false, t = 0, amp = 1;
+      const size = () => { const r = cv.getBoundingClientRect(); W = cv.width = r.width * devicePixelRatio; H = cv.height = r.height * devicePixelRatio; };
+      size(); addEventListener('resize', size);
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) draw(); }).observe(cv);
+      cv.parentElement.addEventListener('mousemove', e => { amp = 1 + (1 - Math.abs(e.clientY / innerHeight - .5) * 2) * 1.2; });
+      const waves = [
+        { c: 'rgba(0,255,106,.55)', f: .006, s: .04, a: .12 },
+        { c: 'rgba(245,200,66,.35)', f: .009, s: -.03, a: .08 },
+        { c: 'rgba(0,196,78,.35)', f: .004, s: .02, a: .16 }
+      ];
+      function draw() {
+        if (!visible) return;
+        ctx.clearRect(0, 0, W, H);
+        t += 1;
+        const beat = Math.pow(Math.max(0, Math.sin(t * .068)), 8); // pancada do grave
+        waves.forEach(wv => {
+          ctx.beginPath(); ctx.strokeStyle = wv.c; ctx.lineWidth = 2 * devicePixelRatio;
+          for (let x = 0; x <= W; x += 6) {
+            const env = Math.sin((x / W) * Math.PI);
+            const y = H / 2 + Math.sin(x * wv.f / devicePixelRatio + t * wv.s) * H * wv.a * env * amp * (1 + beat * .8)
+                    + Math.sin(x * wv.f * 2.7 / devicePixelRatio - t * wv.s * 1.6) * H * .03 * env;
+            x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+          }
+          ctx.stroke();
+        });
+        requestAnimationFrame(draw);
+      }
+    }
+  })();
   </script>
 </body>
 </html>
